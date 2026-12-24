@@ -12,7 +12,7 @@ Keep list selection, scroll, filters and unsaved input when navigation adapts or
 
 ### Top bar, tabs and detail
 
-The root header pairs a Kozu mark with a concise title and optional status. Place a frequent action beside the menu. Keep overflow actions in that menu. Short filters below the title change only the current view. The three destination labels stay in the same order across bottom tabs, a rail and a sidebar.
+The root header pairs a Kozu mark with a concise title and optional status. Place a frequent action beside the menu. Keep overflow actions in that menu. Short filters below the title change only the current view. Keep the icon order fixed across the bottom bar, rail and sidebar. Use the wallet for Accounts, layers for Tasks and the column chart for Activity. Show the current name in the header. Give each icon its destination name for assistive technology and expose the selected state.
 
 For detail, keep Back on the leading side and More on the trailing side. For a modal, use Close to dismiss it. Return focus to the control that opened it. A nested detail restores the prior selection and scroll position. Use one detail stack and one set of safe insets. See the [measurements](foundations.md#compact-screen) and [interactive header](../web/guide.html#app-bars).
 

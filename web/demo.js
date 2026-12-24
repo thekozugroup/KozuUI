@@ -26,6 +26,8 @@ function wireTabs(tablist, activate) {
       if (tablist.getAttribute("aria-orientation") === "vertical") {
         destinations.ArrowUp = destinations.ArrowLeft;
         destinations.ArrowDown = destinations.ArrowRight;
+      } else if (tablist.matches(":dir(rtl)")) {
+        [destinations.ArrowLeft, destinations.ArrowRight] = [destinations.ArrowRight, destinations.ArrowLeft];
       }
       const destination = destinations[event.key];
       if (!Number.isInteger(destination)) return;

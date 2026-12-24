@@ -128,7 +128,7 @@ Leave 20 units at each side. The status tile contains a name and a short seconda
 
 **Variants and states**
 
-At 600 units, move the bottom tabs into a centered rail. At 840 units, show the same labels beside their icons. Keep the same destination and preserve drafts.
+At 600 units, move the three icons into a vertically centered rail. Keep the icons in order when a sidebar opens at 840. Keep the same destination and preserve drafts.
 
 **Input and accessibility**
 
@@ -144,13 +144,13 @@ Use native toolbars and tabs for navigation. Allow room for longer titles at lar
 
 **Implementation**
 
-Use the host safe area before adding the content gutter. A route is a link. A tab that switches panels in place uses the tab pattern.
+Use the host safe area before adding the content gutter. A route is a link. A tab that switches panels in place uses the tab pattern. Include the three SVG symbols from the guide in the page.
 
 ```html
-<nav aria-label="Destinations">
-  <a href="#accounts" aria-current="page">Accounts</a>
-  <a href="#tasks">Tasks</a>
-  <a href="#activity">Activity</a>
+<nav class="kozu-nav" aria-label="Workspace">
+  <a href="/accounts" aria-label="Accounts" aria-current="page"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-wallet"></use></svg></a>
+  <a href="/tasks" aria-label="Tasks"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg></a>
+  <a href="/activity" aria-label="Activity"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-chart-column"></use></svg></a>
 </nav>
 ```
 
@@ -657,13 +657,13 @@ A proposal to move a calendar event needs an explicit confirmation before the ev
 
 **Choose.** Use a compact bar for a small set of stable top-level destinations below 600 units. Keep the same destination order when switching to the rail.
 
-**Anatomy.** Balance the insets at both ends of the floating bar. Give each destination at least 48 units and use a selected capsule with a visible label. Apply safe-area insets before spacing the bar.
+**Anatomy.** Center a wallet, layers and a column chart in the safe width. Each 24-unit icon sits in a 56-unit square target with an 8-unit gap between targets.
 
-**Variants and states.** Support current, available, and focused destinations. Let labels wrap or offer a different layout for translated or enlarged text.
+**Variants and states.** Give the current icon a heavier shape. Use the focus fill separately. Expose Accounts, Tasks and Activity as accessible names. Show the screen title in the header.
 
 **Input and accessibility.** Use a labelled navigation landmark and real links. Mark the current page with `aria-current="page"`. Tab follows destination order and Enter navigates.
 
-**Implementation.** Set `aria-current` from the route and retain destination state if the viewport changes.
+**Implementation.** Include the three SVG symbols from the guide. Set the current link from the route and keep its state on resize.
 
 ```html
 <nav class="kozu-nav" aria-label="Workspace">
@@ -676,26 +676,21 @@ A proposal to move a calendar event needs an explicit confirmation before the ev
 
 ### Navigation rail
 
-**Choose.** Introduce a vertical rail from 600 units when the workspace still benefits from a compact destination set. Introduce a sidebar from 840 when labels, hierarchy, and available width justify it.
+**Choose.** Introduce a vertical rail from 600 units when the workspace still benefits from a compact destination set. From 840 units a sidebar can hold additional sections. Keep the same three icons for primary navigation.
 
-**Anatomy.** Float a 72-unit capsule 16 units from the leading safe edge and center it vertically. Use 8-unit inner padding, 56-unit destination targets, and 8-unit gaps. Allow the rail to grow or change layout when labels or safe areas require it.
+**Anatomy.** Float a 72-unit capsule 16 units from the leading safe edge and center it vertically. Use 8-unit inner padding, 56-unit destination targets, and 8-unit gaps. Keep clear of safe areas and the keyboard.
 
-**Variants and states.** Support current and focused states independently. Use recognizable icons for compact destinations. Add a concise label or tooltip where the icon needs help.
+**Variants and states.** Support current and focused states independently. Use the same icons and accessible names as the bottom bar.
 
 **Input and accessibility.** Use real, named links in a navigation landmark. Preserve focus, selection, scroll, and text input when switching layout. On directional-input hosts, follow native remote focus conventions.
 
-**Implementation.** Apply the rail layout to the route links. Use logical positioning for mirrored layouts.
+**Implementation.** Use the same symbols and links as the bottom bar. Use logical positioning for mirrored layouts.
 
 ```html
 <nav class="kozu-nav kozu-rail" aria-label="Workspace">
-  <a href="/overview" aria-current="page" aria-label="Overview">
-    <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7" rx="1"/>
-      <rect x="14" y="3" width="7" height="7" rx="1"/>
-      <rect x="3" y="14" width="7" height="7" rx="1"/>
-      <rect x="14" y="14" width="7" height="7" rx="1"/>
-    </svg>
-  </a>
+  <a href="/accounts" aria-label="Accounts" aria-current="page"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-wallet"></use></svg></a>
+  <a href="/tasks" aria-label="Tasks"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg></a>
+  <a href="/activity" aria-label="Activity"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-chart-column"></use></svg></a>
 </nav>
 ```
 

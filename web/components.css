@@ -171,13 +171,13 @@ textarea.kozu-input { resize: vertical; }
 .kozu-switch:has(input:disabled), .kozu-choice:has(input:disabled),
 .kozu-segmented label:has(input:disabled) { opacity: .65; cursor: default; }
 
-.kozu-segmented, .kozu-tablist, .kozu-nav, .kozu-pagination, .kozu-breadcrumb ol {
+.kozu-segmented, .kozu-tablist, .kozu-pagination, .kozu-breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
 }
-.kozu-segmented, .kozu-tablist, .kozu-nav {
+.kozu-segmented, .kozu-tablist {
   padding: 4px;
   inline-size: fit-content;
   max-inline-size: 100%;
@@ -193,7 +193,7 @@ textarea.kozu-input { resize: vertical; }
   cursor: pointer;
   max-inline-size: 100%;
 }
-.kozu-segmented label > span, .kozu-tablist > button, .kozu-nav > a, .kozu-pagination > :is(a, button),
+.kozu-segmented label > span, .kozu-tablist > button, .kozu-pagination > :is(a, button),
 .kozu-chip, .kozu-menu > :is(a, button) {
   display: inline-flex;
   align-items: center;
@@ -213,7 +213,7 @@ textarea.kozu-input { resize: vertical; }
   overflow-wrap: anywhere;
 }
 .kozu-segmented input:checked + span, .kozu-tablist > [aria-selected="true"],
-.kozu-nav > [aria-current], .kozu-pagination > [aria-current] {
+.kozu-pagination > [aria-current] {
   background: var(--kz-surface);
   color: var(--kz-action);
   font-weight: 730;
@@ -225,9 +225,6 @@ textarea.kozu-input { resize: vertical; }
   block-size: .35em;
   border-radius: 50%;
 }
-.kozu-rail { flex-direction: column; gap: 8px; padding: 8px; border-radius: var(--kozu-pill); }
-.kozu-rail > a { min-inline-size: 56px; min-block-size: 56px; }
-.kozu-rail > a > .kozu-glyph { inline-size: 24px; block-size: 24px; }
 .kozu-chip { background: var(--kz-subtle); }
 .kozu-chip[aria-pressed="true"] { background: var(--kz-tint); color: var(--kz-action); }
 .kozu-chip[aria-pressed="true"]::before { content: ""; width: .55em; height: .32em; border-style: solid; border-width: 0 0 .13em .13em; transform: translateY(-.08em) rotate(-45deg); }
@@ -515,11 +512,11 @@ textarea.kozu-input { resize: vertical; }
 }
 
 @media (hover: hover) {
-  :is(.kozu-tablist > button, .kozu-nav a, .kozu-pagination a, .kozu-pagination button:not(:disabled), .kozu-menu > button, .kozu-chip, .kozu-accordion > summary, .kozu-needle):hover {
+  :is(.kozu-tablist > button, .kozu-pagination a, .kozu-pagination button:not(:disabled), .kozu-menu > button, .kozu-chip, .kozu-accordion > summary, .kozu-needle):hover {
     background: color-mix(in srgb, var(--kz-action) 12%, var(--kz-surface));
   }
 }
-:is(.kozu-link, .kozu-breadcrumb a, .kozu-tablist > button, .kozu-nav a, .kozu-pagination :is(a, button), .kozu-menu > :is(a, button), .kozu-chip, .kozu-accordion > summary, .kozu-table th > button, .kozu-needle):focus-visible,
+:is(.kozu-link, .kozu-breadcrumb a, .kozu-tablist > button, .kozu-pagination :is(a, button), .kozu-menu > :is(a, button), .kozu-chip, .kozu-accordion > summary, .kozu-table th > button, .kozu-needle):focus-visible,
 .kozu-segmented input:focus-visible + span,
 :is(.kozu-choice, .kozu-switch):has(input:focus-visible) {
   outline: none;
@@ -543,7 +540,7 @@ textarea.kozu-input { resize: vertical; }
 .kozu-range:focus-visible { accent-color: var(--kozu-on-focus-role); }
 
 @media (forced-colors: active) {
-  :is(.kozu-button, .kozu-input, .kozu-range, .kozu-link, .kozu-table-region, .kozu-tablist button, .kozu-nav a, .kozu-pagination a, .kozu-pagination button, .kozu-menu button, .kozu-chip, .kozu-accordion summary, .kozu-table th > button, .kozu-needle):focus-visible,
+  :is(.kozu-button, .kozu-input, .kozu-range, .kozu-link, .kozu-table-region, .kozu-tablist button, .kozu-pagination a, .kozu-pagination button, .kozu-menu button, .kozu-chip, .kozu-accordion summary, .kozu-table th > button, .kozu-needle):focus-visible,
   :is(.kozu-choice, .kozu-switch, .kozu-segmented label):has(input:focus-visible) {
     outline: 2px solid Highlight;
     outline-offset: -2px;

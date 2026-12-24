@@ -86,6 +86,45 @@ def verify_dot_grids(nodes, tokens):
 
 
 
+def verify_icon_tabs(nodes, tokens):
+    spec = tokens["layout"]["compact"]["bottomNavigation"]
+    rail = tokens["geometry"]["tabletRail"]
+    size, icon = spec["targetWidth"], spec["iconSize"]
+    assert size == spec["targetHeight"] == rail["target"] == 56
+    assert icon == 24 and spec["gap"] == rail["gap"] == 8
+    assert spec["tabs"] == ["Accounts", "Tasks", "Activity"]
+    assert spec["icons"] == ["wallet", "layers", "chart-column"]
+    pitch = size + spec["gap"]
+    offset = (size - icon) / 2
+    layouts = set()
+    for bar in nodes.values():
+        if len(bar.get("children", [])) != len(spec["tabs"]):
+            continue
+        items = [nodes[i] for i in bar["children"]]
+        prefix = items[0]["name"].split(" / ")[0]
+        if prefix not in ("Tab", "Rail item"):
+            continue
+        vertical = prefix == "Rail item"
+        layouts.add(vertical)
+        assert sum(item["name"].endswith(" / selected") for item in items) == 1, bar["name"]
+        for i, item in enumerate(items):
+            assert item["name"].removesuffix(" / selected") == f'{prefix} / {spec["tabs"][i]}'
+            assert item["width"] == item["height"] == size
+            x, y = (bar["width"] - size) / 2, (bar["height"] - size) / 2
+            if vertical:
+                y += (i - 1) * pitch
+            else:
+                x += (i - 1) * pitch
+            assert item["transform"][4:] == [x, y], bar["name"]
+            parts = [nodes[j] for j in item["children"]]
+            assert all(part["type"] != "text" for part in parts), item["name"]
+            glyph, = [part for part in parts if part["type"] == "instance"]
+            assert glyph["name"] == "Icon / " + spec["icons"][i]
+            assert glyph["width"] == glyph["height"] == icon
+            assert glyph["transform"][4:] == [offset, offset]
+    assert layouts == {False, True}, "Expected both a bottom bar and a rail"
+
+
 def navigation(nodes, boards, tokens):
     """Check the layout canvas and return each on-click region in page coordinates."""
     from itertools import combinations
@@ -184,6 +223,7 @@ def verify():
     assert tokens["version"].startswith(qa["edition"] + ".")
     for mark in tokens["identity"].values():
         assert (ROOT / mark).is_file(), mark
+    verify_icon_tabs(nodes, tokens)
     links = list(navigation(nodes, qa["artboards"], tokens))
     assert len(links) == qa["counts"]["navigationLinks"]
     assert link_count - len(links) == qa["counts"]["timedTransitions"]

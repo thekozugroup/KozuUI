@@ -700,7 +700,21 @@
           "Accounts",
           "Tasks",
           "Activity"
-        ]
+        ],
+        "targetWidth": 56,
+        "iconSize": 24,
+        "gap": 8,
+        "presentation": "icons only",
+        "icons": [
+          "wallet",
+          "layers",
+          "chart-column"
+        ],
+        "selectedStroke": 2.5,
+        "selectedBarStroke": 3.5,
+        "alignment": "center",
+        "current": "role/ink",
+        "available": "role/secondary"
       },
       "filterHeight": 40,
       "filterTarget": 48

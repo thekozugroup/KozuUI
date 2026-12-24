@@ -4,7 +4,8 @@ Open Kozu Universal UI Kit.pdf. Choose Contents on page 1 or use the bookmark si
 The PDF links move between boards. Use web/index.html to enter text or change values.
 
 Start with the layout
-  03   Account overview and labeled bottom navigation
+  03   Account overview and icon-only bottom navigation
+  55   Top bars and all three selected tab states
   14   Task status, filters and agent progress
   20   Incident command and recent activity
   58   Compact screen measurements

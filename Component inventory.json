@@ -650,7 +650,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 37
+    "instances": 43
   },
   {
     "id": 4397,
@@ -720,7 +720,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 8
+    "instances": 9
   },
   {
     "id": 4428,
@@ -800,7 +800,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 10
+    "instances": 8
   },
   {
     "id": 4474,
@@ -810,7 +810,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 6
+    "instances": 4
   },
   {
     "id": 4479,
@@ -850,7 +850,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 44
+    "instances": 51
   },
   {
     "id": 4505,
@@ -860,7 +860,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 6
   },
   {
     "id": 4512,
@@ -990,7 +990,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 7
+    "instances": 5
   },
   {
     "id": 4579,
@@ -1120,7 +1120,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 42
+    "instances": 48
   },
   {
     "id": 4661,
@@ -1846,7 +1846,7 @@
     "page": "12 · Core patterns",
     "board": "Core / Navigation and scheduling",
     "width": 471,
-    "height": 80,
+    "height": 68,
     "properties": [],
     "instances": 0
   },

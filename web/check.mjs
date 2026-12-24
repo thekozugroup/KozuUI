@@ -260,6 +260,25 @@ try {
   assert.equal(await read("text('.workspace-guide')"), "Design guide");
   assert.equal(await read("$('.workspace-guide').getAttribute('href')"), "guide.html");
   const { nodes } = await send("Accessibility.getFullAXTree");
+  const destinations = ["Accounts", "Tasks", "Activity"];
+  for (const name of destinations) {
+    assert(nodes.some(node => node.role?.value === "tab" && node.name?.value === name), name + " needs a tab name");
+  }
+  const checkTabs = async vertical => {
+    const targets = await read(`[...document.querySelectorAll('.workspace-tabs > button')].map(b => {
+      const t = b.getBoundingClientRect(), icon = b.querySelector('svg'), s = icon.getBoundingClientRect();
+      return [b.getAttribute('aria-label'), b.textContent.trim(), t.width, t.height, s.width, s.height,
+        s.left - t.left, s.top - t.top, t.x, t.y, getComputedStyle(icon).strokeWidth, b.ariaSelected];
+    })`);
+    const start = targets[0];
+    for (const [index, row] of targets.entries()) {
+      assert.deepEqual(row.slice(0, 8), [destinations[index], "", 56, 56, 24, 24, 16, 16]);
+      assert.deepEqual(row.slice(8, 10), [start[8] + (vertical ? 0 : 64 * index), start[9] + (vertical ? 64 * index : 0)]);
+      assert.equal(row[10], row[11] === "true" ? "2.5px" : "1.8px");
+    }
+    assert.equal(start[vertical ? 9 : 8] + 92, await read(vertical ? "innerHeight / 2" : "innerWidth / 2"));
+  };
+  await checkTabs(true);
   assert(nodes.some(node => node.role?.value === "link" && node.name?.value === "Design guide"), "Design guide lacks an accessible link name");
   assert(nodes.some(node => node.name?.value === "117,450 dollars and 17 cents"), "Balance lacks an accessible amount");
   assert.equal(await read("getComputedStyle($('[data-transfer=pay]')).backgroundColor"), await read("paint('[data-transfer=pay]', '--kz-action')"));
@@ -392,6 +411,18 @@ try {
       await setTimeout(25);
     }
     assert.equal(await read("$('.workspace-tabs').getAttribute('aria-orientation')"), orientation);
+    await checkTabs(orientation === "vertical");
+    if (width === 390 || width === 600) {
+      await read("document.documentElement.dir = 'rtl'; $('#tab-accounts').focus()");
+      if (width === 390) {
+        assert(await read("$('#tab-tasks').getBoundingClientRect().left < $('#tab-accounts').getBoundingClientRect().left"));
+        await press("ArrowLeft", 37);
+        await assertWorkspace("tasks");
+      } else {
+        assert.equal(await read("innerWidth - $('.workspace-tabs').getBoundingClientRect().right"), 16);
+      }
+      await read("document.documentElement.removeAttribute('dir'); click('#tab-tasks')");
+    }
     if (orientation === "vertical") {
       await read("$('#tab-accounts').focus()");
       await press("ArrowDown", 40);
@@ -440,7 +471,7 @@ try {
       if (width === 320 && id === "accounts") {
         await read("window.scrollTo(0, 0)");
         await shot("app-large");
-        assert.deepEqual(await read("[...document.querySelectorAll('.workspace-tabs span')].map(el => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)))"), [1, 1, 1]);
+        await checkTabs(false);
         assert.equal(await read("$('.workspace-tabs').scrollWidth <= $('.workspace-tabs').clientWidth + 1"), true);
       }
       const scrollWidth = await read("document.documentElement.scrollWidth");
@@ -568,6 +599,20 @@ try {
   const guideReady = "location.pathname.endsWith('/guide.html') && document.querySelector('h1')?.textContent.includes('Kozu')";
   for (let attempt = 0; attempt < 40 && !await read(guideReady); attempt += 1) await setTimeout(50);
   assert(await read(guideReady), "Design guide did not open from the mobile workspace");
+  for (const group of ["app-bars", "navigation-bar", "navigation-rail"]) {
+    assert.deepEqual(await read(`Array.from(document.querySelectorAll('#${group} .kozu-nav a'), a =>
+      [a.getAttribute('aria-label'), a.textContent.trim(), a.querySelector('svg').getAttribute('aria-hidden')])`),
+      destinations.map(name => [name, "", "true"]));
+  }
+  for (const key of ["dock", "rail"]) {
+    for (const view of ["tasks", "activity", "accounts"]) {
+      const id = key + "-" + view;
+      await read(`document.querySelector('a[href="#${id}"]').click()`);
+      assert.equal(await read("document.activeElement.id"), id);
+      assert.equal(await read(`document.querySelector('a[href="#${id}"]').getAttribute('aria-current')`), "location");
+    }
+  }
+  await read("document.activeElement.blur(); window.scrollTo(0, 0)");
   const guideProgress = "#progress-indicator [data-dot-grid]";
   const guideListening = "#listening-indicator [data-dot-grid]";
   const guideValue = await read(`Number(document.querySelector(${JSON.stringify(guideProgress)}).dataset.dotValue)`);

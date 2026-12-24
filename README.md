@@ -2,7 +2,7 @@
 
 [Interactive guide](web/guide.html) · [Try the examples](web/index.html) · [Linked PDF](Kozu%20Universal%20UI%20Kit.pdf) · [Editable FigCraft kit](Kozu%20Universal%20UI%20Kit.figcraft)
 
-Kozu Group uses one set of controls and layouts for Accounts, Tasks and Activity. Start with a white or dark reading surface. Give the top controls a short, static tint. Keep the bottom bar clear of the home indicator. Use frost where controls float above content and solid fills for longer text.
+Kozu Group uses one set of controls and layouts for Accounts, Tasks and Activity. Start with a white or dark reading surface. Give the top controls a short, static tint. Center the three icon-only tabs above the home indicator. Keep the current screen name in the header. Use frost where controls float above content and solid fills for longer text.
 
 ![Kozu account overview, conversation and travel checklist](Previews/01%20Kozu%20UI.png)
 

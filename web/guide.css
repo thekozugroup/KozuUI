@@ -236,35 +236,9 @@
 .guide-options .option-tile { height: 40px; }
 .guide-goal .kozu-goal { margin: 0 0 16px; padding: 16px; }
 .guide-chrome { column-gap: 0; row-gap: 36px; border-radius: 24px; padding: 12px; }
-.guide-mini-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 6px;
-  gap: 8px;
-  border-radius: 34px;
-  box-shadow: var(--kozu-floating-shadow);
-}
-.guide-mini-tabs a {
-  display: flex;
-  flex: 1;
-  min-width: 48px;
-  min-height: 56px;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  flex-direction: column;
-  border-radius: 28px;
-  font-weight: 610;
-  font-size: .75rem;
-  gap: 2px;
-  text-decoration: none;
-}
-.guide-mini-tabs a .kozu-glyph { width: 22px; height: 22px; }
-.guide-mini-tabs a:first-child { background: var(--kz-tint); color: var(--kz-action); }
-.guide-mini-tabs a:hover { background: var(--kozu-hover); }
 .guide-page .pattern-link { font-size: .9375rem; font-weight: 600; text-decoration: none; gap: 8px; width: fit-content; }
 .guide-page .pattern-link:hover { text-decoration: underline; }
-.guide-page :is(.guide-example, .guide-mini-tabs a, .guide-mini-tool, .pattern-link):focus-visible {
+.guide-page :is(.guide-example, .guide-mini-tool, .pattern-link):focus-visible {
   outline: 3px solid var(--kz-focus);
   outline-offset: 3px;
   text-decoration: underline;
@@ -277,8 +251,6 @@
   .guide-example, .guide-chrome { background: var(--kz-surface); }
 }
 @container (width < 16rem) {
-  .guide-mini-tabs { flex-direction: column; border-radius: 24px; }
-  .guide-mini-tabs a { flex-direction: row; gap: 8px; }
   .guide-options .kozu-option { grid-template-columns: minmax(0,1fr) 18px; }
   .guide-options .option-tile { display: none; }
   .app-stage .kozu-brief { padding: 14px; }
@@ -388,13 +360,12 @@
 .guide-stage .kozu-button:not(.kozu-primary, .kozu-quiet, [aria-pressed="true"], :focus-visible, :hover, :active) {
   background: var(--kz-surface);
 }
-.guide-stage :is(.kozu-nav, .kozu-segmented, .kozu-tablist, .kozu-chip, .kozu-pagination button) { background: var(--kz-canvas); }
+.guide-stage :is(.kozu-segmented, .kozu-tablist, .kozu-chip, .kozu-pagination button) { background: var(--kz-canvas); }
 .guide-stage :is(.kozu-nav, .kozu-tablist, .kozu-segmented) > :is(a,button,label) { max-width: 100%; }
-.guide-stage :is(.kozu-rail, .kozu-tablist) > :is([aria-current], [aria-selected="true"]),
-.guide-stage .kozu-segmented input:checked + span, .guide-stage .kozu-nav > [aria-current],
+.guide-stage .kozu-tablist > [aria-selected="true"],
+.guide-stage .kozu-segmented input:checked + span,
 .guide-stage .kozu-pagination > [aria-current], .guide-stage .kozu-chip[aria-pressed="true"] { background: var(--kz-tint); }
-.guide-stage .kozu-rail { flex-wrap: nowrap; width: 72px; }
-.guide-stage .kozu-rail a { padding: 0; }
+.guide-stage .kozu-rail { background: var(--kz-canvas); }
 #icon-button [aria-pressed="true"] .kozu-glyph { fill: currentColor; }
 .guide-stage [popovertarget="sample-menu"] { anchor-name: --guide-menu-trigger; }
 .guide-stage #sample-menu { position-anchor: --guide-menu-trigger; }

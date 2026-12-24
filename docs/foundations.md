@@ -45,7 +45,7 @@ Use 18% tint opacity in the dark appearance. Keep a text title and a selected ta
 | `selection` | `#141A23` | `#FCFCFC` | Selected filter or final action. |
 | `onSelection` | `#FFFFFF` | `#141A23` | Text or glyph on a selected filter. |
 
-Use `ink` inside quiet groups and messages. For tabs in the floating bar, use the action color and a soft selection tint. Keep a strong focus treatment independent of both types of selection.
+Use `ink` inside quiet groups and messages. Use a 1.8-unit stroke and secondary ink for available tabs. The current tab uses primary ink with a 2.5-unit stroke. Fill the wallet body or top layer, or thicken the chart bars to 3.5. Reserve the focus fill for keyboard and remote input.
 
 - Use surface fill, opacity, spacing and type weight to separate surfaces. Use borderless component shells. Preserve icon strokes, chart marks, selection checks, functional separators and native focus treatments.
 - Use host materials for system chrome. Apple describes how its materials respond to accessibility settings, including reduced transparency and increased contrast. [Apple HIG materials](https://developer.apple.com/design/human-interface-guidelines/materials)
@@ -111,7 +111,7 @@ Measure targets and gaps on actual hit regions. Center grouped controls, align t
 | Detail header | Center a 17-unit title between two equal 48-unit slots. Preserve the trailing slot when empty. Drop decorative portraits before reducing title space. Allow the title to wrap. |
 | Local filters | Center a 40-unit pill inside a 48-unit target. Use an 8-unit gap. Reflow onto another line when the labels grow. |
 | Content | Keep related rows 8 units apart. Allow 28 between sections. Use a common leading edge for headings, lists and cards. |
-| Bottom bar | Set it 8 units above the lower safe area with 20 at each side. The 56-unit targets and 6-unit padding give a 68-unit bar at default text size. Reserve its full height in scroll insets. |
+| Bottom bar | Center three 24-unit icons in 56-unit square targets with two 8-unit gaps. The group spans 184 units. Allow 6 above and below the targets and 8 above the lower safe edge. Reserve the 68-unit bar and bottom gap in scroll insets. |
 
 Treat these heights as starting points. Increase them for larger text and localized labels. Derive scroll insets from the actual bar height. The system supplies safe areas, status indicators and the home indicator.
 

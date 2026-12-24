@@ -10,7 +10,7 @@ Open [the workspace](index.html) or [the design guide](guide.html) in a browser.
 
 [Navigation](index.html#menu) · [Conversation](index.html#conversation) · [Briefing](index.html#briefing) · [Stay options](index.html#stays) · [Checklist](index.html#goal) · [Suggestions](index.html#suggestions)
 
-Choose a destination with the lower tab bar. At 600 CSS pixels the same labels move to a vertically centered rail. From 840 pixels the labels sit beside the icons. The demo preserves the selected view, form controls and scroll offset when switching destinations. The menu opens a detail dialog. Back restores focus and scroll within that dialog. Close or Escape returns to the workspace.
+Choose Accounts (wallet), Tasks (layers) or Activity (chart) from the bottom bar. At 600 CSS pixels the same icons move to a vertically centered rail. The current icon has a heavier shape. Each tab keeps its accessible name at every width. The demo preserves the selected view, form controls and scroll offset when switching destinations. The menu opens a detail dialog. Back restores focus and scroll within that dialog. Close or Escape returns to the workspace.
 
 The [guide](guide.html#everyday) contains 46 entries, including six app patterns. Search by name or use, open Usage and code, then follow an example link. Use the appearance control to compare the same component in light and dark modes.
 
@@ -28,7 +28,7 @@ For app content use `--kz-group`, `--kz-message` and `--kz-confirmation`. Pair `
 
 ## Accessibility
 
-Tab moves through controls. Left and Right move between tabs, Up and Down also work in the tablet rail, and Home and End jump to the first or last tab. Escape closes the transfer preview and restores focus. Mobile controls have at least 48 CSS pixels of target area. The workspace reflows for larger text and respects viewport safe areas. [Apple Human Interface Guidelines on accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+Tab moves through controls. Left and Right move between bottom tabs, Up and Down move along the rail, and Home and End jump to the first or last tab. Escape closes the transfer preview and restores focus. Mobile controls have at least 48 CSS pixels of target area. The workspace reflows for larger text and respects viewport safe areas. [Apple Human Interface Guidelines on accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
 
 Glass uses 42% light or 34% dark fill for controls, 52% light or 44% dark fill for cards and toolbars, and 70% light or 60% dark fill for overlays. Controls, cards and toolbars use 28px backdrop blur. Overlays use 40px. Reduced transparency uses opaque fills. Reduced motion keeps the listening matrix steady.
 
