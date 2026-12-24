@@ -9,6 +9,11 @@
   --color-kozu-panel: var(--kozu-panel);
   --color-kozu-ink: var(--kozu-ink);
   --color-kozu-muted: var(--kozu-muted);
+  --color-kozu-group: var(--kz-group);
+  --color-kozu-message: var(--kz-message);
+  --color-kozu-confirmation: var(--kz-confirmation);
+  --color-kozu-filter: var(--kz-selection);
+  --color-kozu-on-filter: var(--kz-on-selection);
   --color-kozu-accent: var(--kozu-accent);
   --color-kozu-on-accent: var(--kozu-on-accent);
   --color-kozu-control: var(--kozu-control);

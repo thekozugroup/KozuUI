@@ -16,6 +16,7 @@ CHART_ROLES = tuple(f"chart{hue.title()}" for hue in HUES)
 ROLES = (
     "canvas", "surface", "subtle", "ink", "secondary", "action", "onAction",
     "tint", "focus", "notice", "success", "info", *CHART_ROLES,
+    "group", "message", "confirmation", "selection", "onSelection",
 )
 SEEDS = {
     ("orange", "400"): "#FF9765",
@@ -79,7 +80,9 @@ def load_palette(tokens):
     swatches = {"#FFFFFF", *(color for ramp in ramps.values() for color in ramp.values())}
     for theme, values in themes.items():
         colors = hex_map(values, ROLES, f"palette.semantic.{theme}")
-        if not set(colors.values()) <= swatches:
+        # Message and row surfaces use tints derived from the brand palette.
+        if any(color not in swatches for name, color in colors.items()
+               if name not in ("group", "message", "confirmation")):
             raise ValueError(f"palette.semantic.{theme} must use ramp colors or white")
         levels = {role: luminance(color) for role, color in colors.items()}
         surfaces = ("canvas", "surface", "subtle", "tint")
@@ -88,6 +91,9 @@ def load_palette(tokens):
         pairs = [(role, bg, 4.5) for role in text_roles for bg in surfaces]
         pairs += [(role, bg, 3) for role in functional_roles for bg in surfaces]
         pairs.append(("onAction", "action", 4.5))
+        pairs.append(("onSelection", "selection", 4.5))
+        pairs.extend((role, bg, 4.5) for role in ("ink", "secondary", "action")
+                     for bg in ("group", "message", "confirmation"))
         for foreground, background, minimum in pairs:
             low, high = sorted((levels[foreground], levels[background]))
             contrast = (high + 0.05) / (low + 0.05)

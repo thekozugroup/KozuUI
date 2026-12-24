@@ -1,28 +1,31 @@
 {
-  "edition": "2.0",
-  "date": "2026-11-22",
+  "edition": "3.0",
+  "date": "2026-12-24",
   "counts": {
-    "pages": 13,
-    "artboards": 46,
-    "nodes": 136714,
-    "masters": 195,
+    "pages": 16,
+    "artboards": 60,
+    "nodes": 140479,
+    "masters": 221,
     "componentSets": 34,
-    "instances": 406,
-    "variableBindings": 18918,
-    "variables": 141,
-    "typeStyles": 14,
-    "prototypeActions": 146,
-    "backgroundBlurs": 108,
-    "gradientPaints": 5,
-    "embeddedImages": 9
+    "instances": 866,
+    "variableBindings": 37524,
+    "variables": 154,
+    "typeStyles": 19,
+    "prototypeActions": 403,
+    "backgroundBlurs": 191,
+    "gradientPaints": 143,
+    "embeddedImages": 9,
+    "navigationLinks": 394,
+    "timedTransitions": 9,
+    "dotGrids": 52
   },
   "artboards": [
     {
       "id": 2,
       "title": "Kozu UI",
       "page": "01 · Kozu UI",
-      "width": 1280,
-      "height": 810,
+      "width": 1440,
+      "height": 1180,
       "preview": "01 Kozu UI.png"
     },
     {
@@ -30,7 +33,7 @@
       "title": "Materials and typography",
       "page": "02 · Materials and typography",
       "width": 1280,
-      "height": 844,
+      "height": 968,
       "preview": "02 Materials and typography.png"
     },
     {
@@ -117,80 +120,80 @@
       "id": 1417,
       "title": "Tasks / Listening",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "13 Tasks — Listening.png"
     },
     {
       "id": 1419,
       "title": "Tasks / Task activity",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "14 Tasks — Task activity.png"
     },
     {
       "id": 1421,
       "title": "Tasks / New task",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "15 Tasks — New task.png"
     },
     {
       "id": 1423,
       "title": "Tasks / Review task",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "16 Tasks — Review task.png"
     },
     {
       "id": 1425,
       "title": "Tasks / Task activity · Collapsed",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "17 Tasks — Task activity · Collapsed.png"
     },
     {
       "id": 1427,
       "title": "Tasks / Meeting briefings · Queued",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "18 Tasks — Meeting briefings · Queued.png"
     },
     {
       "id": 1429,
       "title": "Tasks / Queued task · Agent details",
       "page": "04 · Tasks",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "19 Tasks — Queued task · Agent details.png"
     },
     {
       "id": 2269,
       "title": "Activity / Command",
       "page": "05 · Activity",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "20 Activity — Command.png"
     },
     {
       "id": 2271,
       "title": "Activity / Investigating",
       "page": "05 · Activity",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "21 Activity — Investigating.png"
     },
     {
       "id": 2273,
       "title": "Activity / Resolved incident",
       "page": "05 · Activity",
-      "width": 540,
-      "height": 675,
+      "width": 390,
+      "height": 844,
       "preview": "22 Activity — Resolved incident.png"
     },
     {
@@ -366,7 +369,7 @@
       "title": "Apple / Safe areas, type and focus",
       "page": "13 · Apple platform refinements",
       "width": 1280,
-      "height": 1080,
+      "height": 1202,
       "preview": "44 Apple — Safe areas, type and focus.png"
     },
     {
@@ -384,13 +387,128 @@
       "width": 1600,
       "height": 948,
       "preview": "46 Wide workspace — Reduce Motion.png"
+    },
+    {
+      "id": 139382,
+      "title": "Tasks / Conversation",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "47 Tasks — Conversation.png"
+    },
+    {
+      "id": 139383,
+      "title": "Tasks / Morning briefing",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "48 Tasks — Morning briefing.png"
+    },
+    {
+      "id": 139384,
+      "title": "Tasks / Compare options",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "49 Tasks — Compare options.png"
+    },
+    {
+      "id": 139385,
+      "title": "Tasks / Travel goal",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "50 Tasks — Travel goal.png"
+    },
+    {
+      "id": 139386,
+      "title": "Tasks / Suggestions",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "51 Tasks — Suggestions.png"
+    },
+    {
+      "id": 139387,
+      "title": "Tasks / Task menu",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "52 Tasks — Task menu.png"
+    },
+    {
+      "id": 139388,
+      "title": "Tasks / Goal complete",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "53 Tasks — Goal complete.png"
+    },
+    {
+      "id": 139389,
+      "title": "Tasks / Saved choice",
+      "page": "14 · Everyday tasks",
+      "width": 390,
+      "height": 844,
+      "preview": "54 Tasks — Saved choice.png"
+    },
+    {
+      "id": 139391,
+      "title": "Navigation / Header and tab bar",
+      "page": "15 · App components",
+      "width": 1280,
+      "height": 946,
+      "preview": "55 Navigation — Header and tab bar.png"
+    },
+    {
+      "id": 139392,
+      "title": "Content / Messages and results",
+      "page": "15 · App components",
+      "width": 1280,
+      "height": 980,
+      "preview": "56 Content — Messages and results.png"
+    },
+    {
+      "id": 139393,
+      "title": "Content / Goals and suggestions",
+      "page": "15 · App components",
+      "width": 1280,
+      "height": 960,
+      "preview": "57 Content — Goals and suggestions.png"
+    },
+    {
+      "id": 146348,
+      "title": "Layout / Compact screen",
+      "page": "16 · Layout and appearance",
+      "width": 1440,
+      "height": 1120,
+      "preview": "58 Layout — Compact screen.png"
+    },
+    {
+      "id": 146349,
+      "title": "Appearance / Dark examples",
+      "page": "16 · Layout and appearance",
+      "width": 1440,
+      "height": 1120,
+      "preview": "59 Appearance — Dark examples.png"
+    },
+    {
+      "id": 146350,
+      "title": "Kozu / Contents",
+      "page": "16 · Layout and appearance",
+      "width": 1440,
+      "height": 1120,
+      "preview": "60 Kozu — Contents.png"
     }
   ],
   "checks": [
-    "Reopened the native design file and exported every artboard to a PNG and one ordered PDF. Checked the PDF page count, media boxes, example text and complete balance.",
-    "Verified all 52 native grids share 4-unit circles and 8-unit horizontal and vertical pitch. Compared the rendered lit and dim dots at 74%, 41% and 22% across nine track widths from 85.7 to 1920. In the wide listening example, slots of 350, 422, 535 and 1210 units rendered 44, 53, 67 and 151 columns.",
-    "Measured the six native frost specimens on light and dark crops. The lowest tested label contrast was 5.11:1. The rendered web Tasks sample measured at least 7.99:1.",
-    "Chrome verified local destination flows, 40 live guide specimens, keyboard input, reduced motion and transparency, and adaptive dot geometry through 200% text. SwiftUI and Compose templates compiled; SwiftUI raster checks and Compose geometry checks covered pitch and whole-dot fill."
+    "Reopened the editable document with FigCraft. Exported 60 PNG previews and a linked PDF. Verified every board is reachable from the cover in the document and PDF. Verified 394 link targets, chapter bookmarks, selectable text and matching page sizes.",
+    "Checked component sources, variable bindings, both appearances, 19 shared type styles and all 77 swatch captions. Checked geometry, 48-unit navigation regions, 8-unit gaps and complete currency baselines.",
+    "Checked 52 native grids with 4-unit dots on equal 8-unit horizontal and vertical centers. Verified column-major whole-dot fills, exact percentages, adaptive listening and a static reduced-motion state.",
+    "Compared solid text colors with independently rendered background pixels at the positions of 2,012 text samples. Minimum sampled contrast was 4.61:1 overall, 5.07:1 for header identity text and 6.33:1 for tab captions.",
+    "Checked 46 guide entries and the web examples in Chrome. Covered keyboard operation, modal focus return, task state, input as text, appearance, reduced motion, reduced transparency, contrast and 200% text. Checked app layouts at 320, 390, 600, 768 and 1440 CSS pixels. Checked the guide at those widths and 1024.",
+    "Sampled light and dark web header labels over the visible tints. The lowest ratio was 6.95:1. Samples of unselected tab text reached at least 15.23:1. The lowest tested account chip ratio was 5.32:1.",
+    "Verified all 104 generated palette files. Compared the 123 compiled Apple color values with the 100 source color sets. Compiled Android day and night resources with AAPT2 and type-checked the SwiftUI activity source for iOS 16 and macOS 13."
   ],
-  "scope": "The interaction examples use local sample data. Test final native apps with assistive technology on physical devices, including motion, transparency and blur performance."
+  "scope": "Local examples use sample data. These checks cover the design document, exports, templates and web examples. Verify the shipping apps with VoiceOver and TalkBack, native maximum text, watch and TV input, and real-device blur performance."
 }

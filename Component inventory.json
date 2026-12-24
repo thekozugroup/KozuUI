@@ -1,31 +1,31 @@
 [
   {
     "id": 139,
-    "name": "Blue paper material",
+    "name": "Materials / Content",
     "page": "02 · Materials and typography",
     "board": "Materials and typography",
-    "width": 384,
-    "height": 334,
+    "width": 376,
+    "height": 248,
     "properties": [],
     "instances": 0
   },
   {
     "id": 156,
-    "name": "Smoke glass material",
+    "name": "Materials / Navigation",
     "page": "02 · Materials and typography",
     "board": "Materials and typography",
-    "width": 384,
-    "height": 334,
+    "width": 376,
+    "height": 248,
     "properties": [],
     "instances": 0
   },
   {
     "id": 173,
-    "name": "Terminal glass material",
+    "name": "Materials / Overlay",
     "page": "02 · Materials and typography",
     "board": "Materials and typography",
-    "width": 384,
-    "height": 334,
+    "width": 376,
+    "height": 248,
     "properties": [],
     "instances": 0
   },
@@ -39,7 +39,7 @@
     "properties": [
       "Time"
     ],
-    "instances": 2
+    "instances": 34
   },
   {
     "id": 1177,
@@ -49,45 +49,26 @@
     "width": 164,
     "height": 164,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 1193,
     "name": "Everyday account · Medium widget",
     "page": "03 · Accounts",
     "board": "Accounts / Home-screen widgets",
-    "width": 342,
+    "width": 350,
     "height": 164,
-    "properties": [
-      "Weekly income label",
-      "Weekly income amount"
-    ],
+    "properties": [],
     "instances": 0
-  },
-  {
-    "id": 1464,
-    "name": "Tasks / macOS menu bar",
-    "page": "04 · Tasks",
-    "board": "Tasks / Task activity",
-    "width": 470,
-    "height": 27,
-    "properties": [
-      "macOS date and time"
-    ],
-    "instances": 3
   },
   {
     "id": 1484,
     "name": "Tasks / Agent summary / Inbox",
     "page": "04 · Tasks",
     "board": "Tasks / Task activity",
-    "width": 366,
-    "height": 51,
-    "properties": [
-      "Agent name",
-      "Agent role",
-      "Progress percent"
-    ],
+    "width": 350,
+    "height": 72,
+    "properties": [],
     "instances": 3
   },
   {
@@ -95,13 +76,9 @@
     "name": "Tasks / Agent details / Flow",
     "page": "04 · Tasks",
     "board": "Tasks / Task activity",
-    "width": 366,
-    "height": 230,
-    "properties": [
-      "Agent name",
-      "Agent role",
-      "Status heading"
-    ],
+    "width": 350,
+    "height": 192,
+    "properties": [],
     "instances": 1
   },
   {
@@ -109,13 +86,9 @@
     "name": "Tasks / Agent summary / Scout",
     "page": "04 · Tasks",
     "board": "Tasks / Task activity",
-    "width": 366,
-    "height": 51,
-    "properties": [
-      "Agent name",
-      "Agent role",
-      "Progress percent"
-    ],
+    "width": 350,
+    "height": 72,
+    "properties": [],
     "instances": 3
   },
   {
@@ -123,13 +96,9 @@
     "name": "Tasks / Agent summary / Flow",
     "page": "04 · Tasks",
     "board": "Tasks / Task activity · Collapsed",
-    "width": 366,
-    "height": 51,
-    "properties": [
-      "Agent name",
-      "Agent role",
-      "Progress percent"
-    ],
+    "width": 350,
+    "height": 72,
+    "properties": [],
     "instances": 1
   },
   {
@@ -137,12 +106,9 @@
     "name": "Tasks / Queued task / Meeting briefings",
     "page": "04 · Tasks",
     "board": "Tasks / Meeting briefings · Queued",
-    "width": 396,
-    "height": 44,
-    "properties": [
-      "Task name",
-      "Task state and agent"
-    ],
+    "width": 350,
+    "height": 68,
+    "properties": [],
     "instances": 1
   },
   {
@@ -150,12 +116,9 @@
     "name": "Activity / Environment tabs",
     "page": "05 · Activity",
     "board": "Activity / Resolved incident",
-    "width": 456,
-    "height": 46,
-    "properties": [
-      "Environment · prod-us",
-      "Environment · staging"
-    ],
+    "width": 350,
+    "height": 48,
+    "properties": [],
     "instances": 1
   },
   {
@@ -217,7 +180,7 @@
       "Agent",
       "Progress value"
     ],
-    "instances": 0
+    "instances": 1
   },
   {
     "id": 2777,
@@ -417,11 +380,11 @@
     "width": 72,
     "height": 200,
     "properties": [],
-    "instances": 1
+    "instances": 3
   },
   {
     "id": 3129,
-    "name": "Activity / Tasks / Lyra",
+    "name": "Activity / Tasks / Inbox",
     "page": "07 · Component catalog",
     "board": "Components / Tasks",
     "width": 408,
@@ -433,7 +396,7 @@
   },
   {
     "id": 3203,
-    "name": "Activity / Tasks / Meridian",
+    "name": "Activity / Tasks / Flow",
     "page": "07 · Component catalog",
     "board": "Components / Tasks",
     "width": 408,
@@ -587,7 +550,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 4335,
@@ -597,7 +560,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 10
+    "instances": 5
   },
   {
     "id": 4340,
@@ -607,7 +570,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 7
+    "instances": 3
   },
   {
     "id": 4345,
@@ -627,7 +590,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 2
   },
   {
     "id": 4355,
@@ -637,7 +600,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 10
+    "instances": 35
   },
   {
     "id": 4363,
@@ -647,7 +610,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 9
   },
   {
     "id": 4368,
@@ -657,7 +620,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 2
   },
   {
     "id": 4372,
@@ -667,7 +630,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 11
+    "instances": 16
   },
   {
     "id": 4385,
@@ -677,7 +640,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 4390,
@@ -687,7 +650,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 37
   },
   {
     "id": 4397,
@@ -697,7 +660,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 0
   },
   {
     "id": 4402,
@@ -707,7 +670,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 22
+    "instances": 38
   },
   {
     "id": 4406,
@@ -717,7 +680,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 10
+    "instances": 3
   },
   {
     "id": 4410,
@@ -727,7 +690,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 13
+    "instances": 121
   },
   {
     "id": 4414,
@@ -737,7 +700,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 3
+    "instances": 1
   },
   {
     "id": 4418,
@@ -757,7 +720,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 7
+    "instances": 8
   },
   {
     "id": 4428,
@@ -767,7 +730,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 1
   },
   {
     "id": 4434,
@@ -807,7 +770,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 9
+    "instances": 36
   },
   {
     "id": 4456,
@@ -827,7 +790,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 11
+    "instances": 8
   },
   {
     "id": 4470,
@@ -847,7 +810,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 7
+    "instances": 6
   },
   {
     "id": 4479,
@@ -857,7 +820,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 4485,
@@ -867,7 +830,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 6
+    "instances": 2
   },
   {
     "id": 4490,
@@ -877,7 +840,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 5
   },
   {
     "id": 4499,
@@ -887,7 +850,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 11
+    "instances": 44
   },
   {
     "id": 4505,
@@ -897,7 +860,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 1
   },
   {
     "id": 4512,
@@ -907,7 +870,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 3
+    "instances": 2
   },
   {
     "id": 4516,
@@ -917,7 +880,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 8
   },
   {
     "id": 4521,
@@ -927,7 +890,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 4
   },
   {
     "id": 4526,
@@ -937,7 +900,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 17
   },
   {
     "id": 4532,
@@ -947,7 +910,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 7
   },
   {
     "id": 4536,
@@ -957,7 +920,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 3
+    "instances": 8
   },
   {
     "id": 4542,
@@ -967,7 +930,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 3
+    "instances": 1
   },
   {
     "id": 4546,
@@ -977,7 +940,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 4555,
@@ -987,7 +950,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 4559,
@@ -997,7 +960,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 11
+    "instances": 15
   },
   {
     "id": 4564,
@@ -1007,7 +970,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 9
+    "instances": 11
   },
   {
     "id": 4569,
@@ -1027,7 +990,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 10
+    "instances": 7
   },
   {
     "id": 4579,
@@ -1037,7 +1000,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 2
+    "instances": 0
   },
   {
     "id": 4587,
@@ -1047,7 +1010,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 1
   },
   {
     "id": 4592,
@@ -1057,7 +1020,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 10
+    "instances": 35
   },
   {
     "id": 4600,
@@ -1087,7 +1050,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 3
   },
   {
     "id": 4623,
@@ -1097,7 +1060,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 9
+    "instances": 4
   },
   {
     "id": 4628,
@@ -1107,7 +1070,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 1
   },
   {
     "id": 4633,
@@ -1117,7 +1080,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 1
   },
   {
     "id": 4638,
@@ -1127,7 +1090,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 0
   },
   {
     "id": 4644,
@@ -1137,7 +1100,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 3
+    "instances": 1
   },
   {
     "id": 4649,
@@ -1147,7 +1110,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 1
+    "instances": 4
   },
   {
     "id": 4656,
@@ -1157,7 +1120,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 5
+    "instances": 42
   },
   {
     "id": 4661,
@@ -1167,7 +1130,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 14
+    "instances": 36
   },
   {
     "id": 4668,
@@ -1177,7 +1140,7 @@
     "width": 24,
     "height": 24,
     "properties": [],
-    "instances": 4
+    "instances": 3
   },
   {
     "id": 5293,
@@ -2041,46 +2004,6 @@
     "instances": 0
   },
   {
-    "id": 6321,
-    "name": "Phase=First",
-    "page": "13 · Apple platform refinements",
-    "board": "Adaptive listening",
-    "width": 452,
-    "height": 52,
-    "properties": [],
-    "instances": 2
-  },
-  {
-    "id": 6493,
-    "name": "Phase=Second",
-    "page": "13 · Apple platform refinements",
-    "board": "Adaptive listening",
-    "width": 452,
-    "height": 52,
-    "properties": [],
-    "instances": 0
-  },
-  {
-    "id": 6667,
-    "name": "Phase=Third",
-    "page": "13 · Apple platform refinements",
-    "board": "Adaptive listening",
-    "width": 452,
-    "height": 52,
-    "properties": [],
-    "instances": 0
-  },
-  {
-    "id": 6849,
-    "name": "Phase=Steady",
-    "page": "13 · Apple platform refinements",
-    "board": "Adaptive listening",
-    "width": 452,
-    "height": 52,
-    "properties": [],
-    "instances": 2
-  },
-  {
     "id": 124481,
     "name": "Width=76, Progress=0%",
     "page": "12 · Core patterns",
@@ -2167,6 +2090,318 @@
     "board": "Core / Progress and telemetry",
     "width": 320,
     "height": 25,
+    "properties": [],
+    "instances": 0
+  },
+  {
+    "id": 1464,
+    "name": "Tasks / macOS menu bar",
+    "page": "13 · Apple platform refinements",
+    "board": "Apple / Safe areas, type and focus",
+    "width": 470,
+    "height": 27,
+    "properties": [
+      "macOS date and time"
+    ],
+    "instances": 0
+  },
+  {
+    "id": 6321,
+    "name": "Phase=First",
+    "page": "13 · Apple platform refinements",
+    "board": "Adaptive listening",
+    "width": 452,
+    "height": 52,
+    "properties": [],
+    "instances": 2
+  },
+  {
+    "id": 6493,
+    "name": "Phase=Second",
+    "page": "13 · Apple platform refinements",
+    "board": "Adaptive listening",
+    "width": 452,
+    "height": 52,
+    "properties": [],
+    "instances": 0
+  },
+  {
+    "id": 6667,
+    "name": "Phase=Third",
+    "page": "13 · Apple platform refinements",
+    "board": "Adaptive listening",
+    "width": 452,
+    "height": 52,
+    "properties": [],
+    "instances": 0
+  },
+  {
+    "id": 6849,
+    "name": "Phase=Steady",
+    "page": "13 · Apple platform refinements",
+    "board": "Adaptive listening",
+    "width": 452,
+    "height": 52,
+    "properties": [],
+    "instances": 2
+  },
+  {
+    "id": 139400,
+    "name": "Kozu / Mark / Blue",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 48,
+    "height": 48,
+    "properties": [],
+    "instances": 10
+  },
+  {
+    "id": 139407,
+    "name": "Kozu / Mark / Mint",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 48,
+    "height": 48,
+    "properties": [],
+    "instances": 6
+  },
+  {
+    "id": 139413,
+    "name": "Kozu / Mark / Peach",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 48,
+    "height": 48,
+    "properties": [],
+    "instances": 2
+  },
+  {
+    "id": 139419,
+    "name": "Kozu / Mark / Rose",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 48,
+    "height": 48,
+    "properties": [],
+    "instances": 0
+  },
+  {
+    "id": 139433,
+    "name": "Top bar / Accounts",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 56,
+    "properties": [],
+    "instances": 8
+  },
+  {
+    "id": 139454,
+    "name": "Destinations / Accounts",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 68,
+    "properties": [],
+    "instances": 10
+  },
+  {
+    "id": 139475,
+    "name": "Top bar / Tasks",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 56,
+    "properties": [],
+    "instances": 5
+  },
+  {
+    "id": 139496,
+    "name": "Destinations / Tasks",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 68,
+    "properties": [],
+    "instances": 15
+  },
+  {
+    "id": 139517,
+    "name": "Top bar / Activity",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 56,
+    "properties": [],
+    "instances": 1
+  },
+  {
+    "id": 139541,
+    "name": "Destinations / Activity",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 68,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 139562,
+    "name": "Top bar / Detail",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 56,
+    "properties": [],
+    "instances": 19
+  },
+  {
+    "id": 139575,
+    "name": "Top bar / Conversation",
+    "page": "15 · App components",
+    "board": "Navigation / Header and tab bar",
+    "width": 350,
+    "height": 56,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140479,
+    "name": "Message / Received",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 275,
+    "height": 68,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140481,
+    "name": "Message / Sent",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 226,
+    "height": 46,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140484,
+    "name": "Briefing / agenda and weather",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 350,
+    "height": 348,
+    "properties": [],
+    "instances": 1
+  },
+  {
+    "id": 140512,
+    "name": "Choice / Bayside Inn",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 350,
+    "height": 100,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140522,
+    "name": "Choice / Pier House",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 350,
+    "height": 100,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140530,
+    "name": "Choice / Pacific Hotel",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 350,
+    "height": 100,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140543,
+    "name": "Composer / message",
+    "page": "15 · App components",
+    "board": "Content / Messages and results",
+    "width": 350,
+    "height": 68,
+    "properties": [],
+    "instances": 3
+  },
+  {
+    "id": 140898,
+    "name": "Goal / Active",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 174,
+    "properties": [],
+    "instances": 2
+  },
+  {
+    "id": 140911,
+    "name": "Goal / Complete",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 174,
+    "properties": [],
+    "instances": 1
+  },
+  {
+    "id": 140925,
+    "name": "Checklist / Done",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 52,
+    "properties": [],
+    "instances": 14
+  },
+  {
+    "id": 140931,
+    "name": "Checklist / Open",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 52,
+    "properties": [],
+    "instances": 4
+  },
+  {
+    "id": 140936,
+    "name": "Suggestion / Schedule",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 178,
+    "properties": [],
+    "instances": 2
+  },
+  {
+    "id": 140953,
+    "name": "Suggestion / Travel",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 178,
+    "properties": [],
+    "instances": 2
+  },
+  {
+    "id": 140962,
+    "name": "Suggestion / Packing",
+    "page": "15 · App components",
+    "board": "Content / Goals and suggestions",
+    "width": 350,
+    "height": 178,
     "properties": [],
     "instances": 0
   }

@@ -6,6 +6,8 @@ import struct
 import zipfile
 from pathlib import Path
 
+from export_colors import luminance
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -84,6 +86,52 @@ def verify_dot_grids(nodes, tokens):
 
 
 
+def navigation(nodes, boards, tokens):
+    """Check the layout canvas and return each on-click region in page coordinates."""
+    from itertools import combinations
+
+    def regions(key, ox, oy, sx=1, sy=1):
+        node = nodes[key]
+        for event in node.get("interactions", []):
+            for action in event["actions"]:
+                if action["type"] != "navigate":
+                    continue
+                assert event["trigger"]["type"] == "onClick", node["name"]
+                assert action["dest"] in board_ids, node["name"]
+                x, y = ox + sx * node["width"], oy + sy * node["height"]
+                yield key, (min(ox, x), min(oy, y), max(ox, x), max(oy, y)), action["dest"]
+        for child in node.get("children", []):
+            child_node = nodes[child]
+            if child_node.get("visible") is False:
+                continue
+            # Clickable wrappers are axis-aligned. Rotations inside icon paths are decorative.
+            a, b, c, d, x, y = child_node["transform"]
+            if b or c:
+                assert not child_node.get("interactions"), child_node["name"]
+            yield from regions(child, ox + sx * x, oy + sy * y, sx * a, sy * d)
+
+    board_ids = {item["id"] for item in boards}
+    for first, second in combinations(board_ids, 2):
+        a, b = nodes[first], nodes[second]
+        if a["parent"] != b["parent"]:
+            continue
+        x, y = a["transform"][4:]
+        u, v = b["transform"][4:]
+        assert (x + a["width"] <= u or u + b["width"] <= x or
+                y + a["height"] <= v or v + b["height"] <= y), (a["name"], b["name"])
+    for board in boards:
+        key = board["id"]
+        items = list(regions(key, 0, 0))
+        for obj, (x, y, right, bottom), dest in items:
+            assert min(x, y) >= 0 and right <= board["width"] and bottom <= board["height"], obj
+            assert min(right - x, bottom - y) >= tokens["geometry"]["touchTarget"] - 1e-5, obj
+            assert dest != key, (board["title"], obj, "self link")
+            yield key, obj, (x, y, right, bottom), dest
+        for (first, a, _), (second, b, _) in combinations(items, 2):
+            gap = max(a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3])
+            assert gap >= tokens["geometry"]["siblingGap"] - 1e-5, (board["title"], first, second, gap)
+
+
 def verify():
     tokens = read_json("Kozu.tokens.json")
     qa = read_json("Design QA.json")
@@ -131,6 +179,23 @@ def verify():
         walk(page)
         order.extend(nodes[page]["children"])
     assert visited == nodes.keys()
+    assert len(doc["styles"]) == qa["counts"]["typeStyles"] == len(tokens["typography"]["styles"])
+    assert {item["name"] for item in doc["styles"]} == set(tokens["typography"]["styles"])
+    assert tokens["version"].startswith(qa["edition"] + ".")
+    for mark in tokens["identity"].values():
+        assert (ROOT / mark).is_file(), mark
+    links = list(navigation(nodes, qa["artboards"], tokens))
+    assert len(links) == qa["counts"]["navigationLinks"]
+    assert link_count - len(links) == qa["counts"]["timedTransitions"]
+    destinations = {board: set() for board in order}
+    for source, _, _, target in links:
+        destinations[source].add(target)
+    seen, pending = set(), [order[0]]
+    while pending:
+        key = pending.pop()
+        seen.add(key)
+        pending.extend(destinations[key] - seen)
+    assert seen == set(order), [nodes[i]["name"] for i in set(order) - seen]
     assert order == [item["id"] for item in qa["artboards"]]
     assert len(nodes) == qa["counts"]["nodes"]
     assert link_count == qa["counts"]["prototypeActions"]
@@ -169,8 +234,25 @@ def verify():
         for grade, value in ramp.items():
             assert tokens["colors"][f"palette/{hue.title()}/{grade}"] == value
 
+    # Check hex captions against their own swatches in the printed reference.
+    reference = next(node for node in nodes.values() if node["name"] == "Color reference")
+    checked = set()
+    children = [nodes[k] for k in reference["children"]]
+    for chip, label in zip(children, children[1:]):
+        name = chip["name"]
+        if not name.startswith("palette/"):
+            continue
+        checked.add(name)
+        assert label["characters"] == tokens["colors"][name], name
+        paint = label["fills"][0]["color"]
+        ink = "#" + "".join(f"{round(paint[c] * 255):02X}" for c in "rgb")
+        low, high = sorted((luminance(ink), luminance(label["characters"])))
+        assert (high + .05) / (low + .05) >= 4.5, name
+    assert checked == {key for key in tokens["colors"] if key.startswith("palette/")}
+
     progress = tokens["feedback"]["progress"]
     grids = verify_dot_grids(nodes, tokens)
+    assert len(grids) == qa["counts"]["dotGrids"]
     meters = [nodes[i] for i, g in grids.items() if nodes[nodes[i]["parent"]]["name"] in ("Inbox progress", "Flow progress", "Scout progress")]
     assert len(meters) >= 3
     for track in meters:

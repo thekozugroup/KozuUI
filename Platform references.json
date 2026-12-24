@@ -137,5 +137,31 @@
     "fadingExpandingLabel": "https://developer.android.com/reference/kotlin/androidx/wear/compose/material3/FadingExpandingLabel.composable",
     "androidWidgets": "https://developer.android.com/develop/ui/compose/glance/build-ui",
     "appleWidgets": "https://developer.apple.com/documentation/widgetkit/optimizing-your-widget-for-accented-rendering-mode-and-liquid-glass"
-  }
+  },
+  "Apple interface": [
+    {
+      "title": "Layout",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+    },
+    {
+      "title": "Materials",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials"
+    },
+    {
+      "title": "Toolbars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+    },
+    {
+      "title": "Tab bars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+    },
+    {
+      "title": "Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+    },
+    {
+      "title": "Typography",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+    }
+  ]
 }

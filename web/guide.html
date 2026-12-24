@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="The Kozu Group design system. Browse foundations and try accessible components offline.">
   <title>Design system · Kozu Group</title>
   <link rel="stylesheet" href="kozu.css">
-  <link rel="stylesheet" href="palette.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="guide.css">
   <script src="dot-grid.js" defer></script>
@@ -15,6 +14,14 @@
 <body class="guide-page">
   <!-- Icons from the bundled Lucide library. License in ../Icons/LICENSE.txt. -->
   <svg class="kozu-symbols" aria-hidden="true">
+    <symbol id="guide-icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="guide-icon-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+    <symbol id="guide-icon-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="guide-icon-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="guide-icon-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="guide-icon-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="guide-icon-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="guide-icon-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
     <symbol id="guide-icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="guide-icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="guide-icon-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
@@ -41,10 +48,10 @@
   <a class="guide-skip" href="#overview">Skip to content</a>
   <header class="guide-top">
     <div class="guide-top-inner">
-      <a class="guide-brand" href="#overview"><span class="kozu-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Kozu Group</span></a>
+      <a class="guide-brand" href="#overview"><span class="kozu-mark" aria-hidden="true"></span><span>Kozu</span></a>
       <div class="guide-tools">
         <button type="button" class="guide-search-trigger" data-guide-search aria-haspopup="dialog" aria-label="Search guide"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-search"></use></svg><span>Search guide</span><kbd aria-hidden="true">/</kbd></button>
-        <a class="guide-demo-link" href="index.html">Product demos <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <a class="guide-demo-link" href="index.html">Open demo <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
         <button type="button" class="guide-appearance" data-appearance aria-label="Switch appearance"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sun"></use></svg><span>Paper</span></button>
       </div>
     </div>
@@ -54,9 +61,10 @@
       <nav aria-label="Guide">
         <a class="guide-home-link" href="#overview" data-guide-nav aria-current="location"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg> Overview</a>
         <p>Library</p>
-        <ul role="list"><li><a href="#foundations" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg><span>Foundations</span></a></li><li><a href="#actions" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-mouse-pointer-2"></use></svg><span>Actions</span></a></li><li><a href="#inputs" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sliders-horizontal"></use></svg><span>Inputs</span></a></li><li><a href="#navigation" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>Navigation</span></a></li><li><a href="#content" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg><span>Content</span></a></li><li><a href="#overlays" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-square-dashed"></use></svg><span>Overlays</span></a></li><li><a href="#feedback" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-bell"></use></svg><span>Feedback</span></a></li></ul>
+        <ul role="list"><li><a href="#foundations" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg><span>Foundations</span></a></li><li><a href="#everyday" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>App patterns</span></a></li><li><a href="#actions" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-mouse-pointer-2"></use></svg><span>Actions</span></a></li><li><a href="#inputs" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sliders-horizontal"></use></svg><span>Inputs</span></a></li><li><a href="#navigation" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>Navigation</span></a></li><li><a href="#content" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg><span>Content</span></a></li><li><a href="#overlays" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-square-dashed"></use></svg><span>Overlays</span></a></li><li><a href="#feedback" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-bell"></use></svg><span>Feedback</span></a></li></ul>
         <p>Resources</p>
         <ul class="guide-resource-links" role="list">
+          <li><a href="../Kozu%20Universal%20UI%20Kit.pdf">PDF handbook <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a></li>
           <li><a href="../Kozu.tokens.json">Design tokens <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a></li>
           <li><a href="../Kozu%20Universal%20UI%20Kit.figcraft">Editable UI kit <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a></li>
           <li><a href="../docs/components.md">Component reference <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a></li>
@@ -66,27 +74,30 @@
     <main id="overview" tabindex="-1">
       <details class="kozu-accordion guide-mobile-nav">
         <summary>Browse guide</summary>
-        <nav aria-label="Guide sections"><ul role="list"><li><a href="#foundations" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg><span>Foundations</span></a></li><li><a href="#actions" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-mouse-pointer-2"></use></svg><span>Actions</span></a></li><li><a href="#inputs" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sliders-horizontal"></use></svg><span>Inputs</span></a></li><li><a href="#navigation" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>Navigation</span></a></li><li><a href="#content" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg><span>Content</span></a></li><li><a href="#overlays" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-square-dashed"></use></svg><span>Overlays</span></a></li><li><a href="#feedback" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-bell"></use></svg><span>Feedback</span></a></li></ul></nav>
+        <nav aria-label="Guide sections"><ul role="list"><li><a href="#foundations" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg><span>Foundations</span></a></li><li><a href="#everyday" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>App patterns</span></a></li><li><a href="#actions" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-mouse-pointer-2"></use></svg><span>Actions</span></a></li><li><a href="#inputs" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sliders-horizontal"></use></svg><span>Inputs</span></a></li><li><a href="#navigation" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>Navigation</span></a></li><li><a href="#content" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg><span>Content</span></a></li><li><a href="#overlays" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-square-dashed"></use></svg><span>Overlays</span></a></li><li><a href="#feedback" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-bell"></use></svg><span>Feedback</span></a></li></ul></nav>
       </details>
-      <section class="guide-hero" aria-labelledby="guide-title" data-theme="dark">
+      <section class="guide-hero" aria-labelledby="guide-title">
         <div class="guide-hero-copy">
-          <h1 id="guide-title" class="kozu-display">Kozu design<br>system</h1>
-          <p>Foundations, components, and patterns for clear, accessible product experiences.</p>
-          <div class="kozu-row"><a class="guide-hero-action" href="#library">Browse components <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-right"></use></svg></a></div>
-        </div>
-        <div class="guide-hero-art" aria-hidden="true">
-          <div class="guide-art-frame"></div>
-          <div class="guide-art-card kozu-material" data-frost="card">
-            <span class="guide-art-title"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg> Workspace</span>
-            <span class="guide-art-value kozu-numeral">14<span> / 20</span></span>
-            <div data-dot-grid="progress" data-dot-value="70" aria-hidden="true"></div>
-            <span class="guide-art-caption">Tasks complete</span>
+          <p class="edition">Kozu Group &nbsp; / &nbsp; 3.0</p>
+          <h1 id="guide-title" class="kozu-display">Kozu design system</h1>
+          <p>Build a screen from shared controls, layouts and color roles. Try each pattern at your own text size.</p>
+          <div class="kozu-row">
+            <a class="guide-hero-action" href="#library">Browse components <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-right"></use></svg></a>
+            <a class="kozu-link pattern-link" href="#everyday">App patterns <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-right"></use></svg></a>
           </div>
-          <div class="guide-art-listen kozu-material" data-frost="control">
-            <span>Listening</span><div data-dot-grid="waveform" aria-hidden="true"></div><span class="guide-art-stop">Stop</span>
-          </div>
-          <div class="guide-art-status"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-check"></use></svg> Synced</div>
         </div>
+        <a class="guide-example" href="index.html#goal" aria-label="Try the travel checklist">
+          <div class="guide-mini-header">
+            <span class="kozu-mark" aria-hidden="true"></span>
+            <span class="kozu-identity kozu-frost"><strong>Tasks</strong><span>Alex Morgan</span></span>
+            <span class="guide-mini-tool kozu-frost"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-menu"></use></svg></span>
+          </div>
+          <div class="kozu-goal">
+            <div class="section-heading"><strong>San Francisco trip</strong><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-ellipsis"></use></svg></div>
+            <div><strong>4 of 6</strong><progress class="kozu-track" max="6" value="4" aria-label="Travel checklist"></progress></div>
+            <div><span>Two steps left</span><span class="guide-mini-action">Finish plan</span></div>
+          </div>
+        </a>
       </section>
       <section class="guide-start" aria-labelledby="start-title">
         <h2 id="start-title">Start here</h2>
@@ -96,7 +107,7 @@
       </section>
       <section class="guide-library" id="library" tabindex="-1" aria-labelledby="library-title">
         <div class="guide-library-intro"><div><h2 id="library-title">Component library</h2><p>Try the live specimens, then open usage and code for anatomy, states, and accessibility.</p></div></div>
-        <nav aria-label="Component families"><ul class="guide-family-jump" role="list"><li><a href="#foundations" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg><span>Foundations</span></a></li><li><a href="#actions" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-mouse-pointer-2"></use></svg><span>Actions</span></a></li><li><a href="#inputs" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sliders-horizontal"></use></svg><span>Inputs</span></a></li><li><a href="#navigation" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>Navigation</span></a></li><li><a href="#content" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg><span>Content</span></a></li><li><a href="#overlays" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-square-dashed"></use></svg><span>Overlays</span></a></li><li><a href="#feedback" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-bell"></use></svg><span>Feedback</span></a></li></ul></nav>
+        <nav aria-label="Component families"><ul class="guide-family-jump" role="list"><li><a href="#foundations" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg><span>Foundations</span></a></li><li><a href="#everyday" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>App patterns</span></a></li><li><a href="#actions" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-mouse-pointer-2"></use></svg><span>Actions</span></a></li><li><a href="#inputs" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-sliders-horizontal"></use></svg><span>Inputs</span></a></li><li><a href="#navigation" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg><span>Navigation</span></a></li><li><a href="#content" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-notebook"></use></svg><span>Content</span></a></li><li><a href="#overlays" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-square-dashed"></use></svg><span>Overlays</span></a></li><li><a href="#feedback" data-guide-nav><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-bell"></use></svg><span>Feedback</span></a></li></ul></nav>
       </section>
   <section class="guide-group" id="foundations" tabindex="-1" aria-labelledby="foundations-title">
     <div class="guide-group-head">
@@ -144,6 +155,7 @@
           <dl><div><dt>Anatomy</dt><dd>Align measures and values on one baseline and use tabular lining figures. For a split balance, keep fractional digits legible and retain a complete localized currency string for assistive technology.</dd></div>
 <div><dt>Variants and states</dt><dd>Use size and weight to order headings. Use secondary ink for supporting text. Allow labels and text blocks to expand before tightening their measure or changing the layout.</dd></div>
 <div><dt>Input and accessibility</dt><dd>Preserve semantic heading order at every width. In web layouts use relative font sizes and test 200% text and 320 CSS pixels with long localized labels. Preserve system text settings on native platforms.</dd></div>
+<div><dt>Apple platforms</dt><dd>Start body text at 17 pt on iOS. Map custom fonts to Dynamic Type and let rows grow with the text. See <a class="kozu-link" href="https://developer.apple.com/design/human-interface-guidelines/typography">Typography</a> and <a class="kozu-link" href="https://developer.apple.com/design/human-interface-guidelines/layout">Layout</a>.</dd></div>
 <div><dt>Implementation</dt><dd>Apply the role classes to existing semantic elements.<pre><code>&lt;h2 class=&quot;kozu-display&quot;&gt;Account balance&lt;/h2&gt;
 &lt;p class=&quot;kozu-numeral&quot;&gt;$12,480.75&lt;/p&gt;
 &lt;p class=&quot;kozu-telemetry&quot;&gt;&lt;time datetime=&quot;14:32:00&quot;&gt;14:32 UTC&lt;/time&gt;&lt;/p&gt;</code></pre></dd></div>
@@ -185,7 +197,7 @@
       </article>
       <article class="guide-entry guide-entry-wide" id="motion-and-materials" aria-labelledby="motion-and-materials-title" tabindex="-1" data-search="glass translucency frost opaque blur grain texture">
         <h3 id="motion-and-materials-title">Motion and materials</h3>
-        <p class="guide-choice">Use static directional light, grain, or matte surfaces to establish depth. Use motion for a running process, an immediate state change, or continuity between two positions.</p>
+        <p class="guide-choice">Keep the reading surface quiet. Let a short tint show through the top controls. Use solid surfaces for longer text and reserve motion for feedback or a change of state.</p>
         <div class="guide-stage"><div class="guide-material-layout">
       <div class="guide-frost-scene" data-theme="light">
         <div class="guide-frost-scene-label">Paper</div>
@@ -215,10 +227,178 @@
           <dl><div><dt>Anatomy</dt><dd>Use 28 units of backdrop blur on frosted controls, cards, and toolbars, and 40 on overlays. Start with light #FCFCFC at 42% for controls, 52% for cards and toolbars, and 70% for overlays. Start with dark #0D1726 at 34%, 44%, and 60% respectively. Keep the underlying texture visible and limit blur to the area behind the floating surface.</dd></div>
 <div><dt>Variants and states</dt><dd>Provide an opaque surface equivalent for reduced transparency. Use opaque sheets for dense reading and compare frosted and opaque samples over the same texture. Test text and control contrast against the brightest and darkest crop before releasing. Use short easing for optional transitions and keep a steady waveform or static busy mark under reduced motion.</dd></div>
 <div><dt>Input and accessibility</dt><dd>Honor reduced-motion preferences and preserve the visible state, stop control, focus position, and completion message. Test moving and static examples with the same reading order.</dd></div>
+<div><dt>Apple platforms</dt><dd>Use the system material for floating navigation. For content, choose a standard material or a solid reading surface. Compare the two in <a class="kozu-link" href="https://developer.apple.com/design/human-interface-guidelines/materials">Apple’s materials guidance</a>.</dd></div>
 <div><dt>Implementation</dt><dd>Offer the opaque surface as the base and enable frosted rendering as an enhancement.<pre><code>&lt;section class=&quot;kozu-surface kozu-material&quot; aria-labelledby=&quot;workspace-title&quot;&gt;
   &lt;h2 id=&quot;workspace-title&quot;&gt;Workspace&lt;/h2&gt;
 &lt;/section&gt;</code></pre></dd></div>
 <div><dt>Pitfall</dt><dd>Stacking several full-width layers of backdrop blur raises rendering cost and makes the foreground harder to measure.</dd></div></dl>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section class="guide-group" id="everyday" tabindex="-1" aria-labelledby="everyday-title">
+    <div class="guide-group-head">
+      <span class="guide-family-icon"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layout-grid"></use></svg></span>
+      <div><h2 id="everyday-title">App patterns</h2><p>Place a screen header, group related content, then connect the next action.</p></div>
+    </div>
+    <div class="guide-entries">
+      <article class="guide-entry" id="app-bars" aria-labelledby="app-bars-title" tabindex="-1" data-search="Apple HIG iOS Dynamic Type accessibility app chrome status header controls tab bars adaptive rail safe area frosted navigation menu">
+        <h3 id="app-bars-title">Top bar and navigation</h3>
+        <p class="guide-choice">Put the current context at the top. Use the same three destinations on every screen. A detail replaces the leading identity with Back or Close.</p>
+        <div class="guide-stage app-stage"><div class="guide-chrome">
+          <div class="guide-mini-header">
+            <span class="kozu-mark" aria-hidden="true"></span>
+            <span class="kozu-identity kozu-frost"><strong>Accounts</strong><span>Alex Morgan</span></span>
+            <a class="guide-mini-tool kozu-frost" href="index.html#menu" aria-label="Open the example menu"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-menu"></use></svg></a>
+          </div>
+          <nav class="guide-mini-tabs kozu-frost" aria-label="Example destinations">
+            <a href="index.html#accounts"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-wallet"></use></svg>Accounts</a><a href="index.html#tasks"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-layers"></use></svg>Tasks</a><a href="index.html#activity"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-chart-column"></use></svg>Activity</a>
+          </nav>
+        </div></div>
+        <a class="kozu-link pattern-link" href="index.html#accounts">Explore navigation <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <details class="kozu-accordion guide-notes">
+          <summary><span>Usage and code <span class="kozu-sr">for top bar and navigation</span></span></summary>
+          <dl>
+            <div><dt>Anatomy</dt><dd>Leave 20 units at each side. The status tile contains a name and a short secondary line. Keep the actions in separate 48-unit circles, 8 units apart.</dd></div>
+            <div><dt>Variants and states</dt><dd>At 600 units, move the bottom tabs into a centered rail. At 840 units, show the same labels beside their icons. Keep the same destination and preserve drafts.</dd></div>
+            <div><dt>Input and accessibility</dt><dd>Name icon-only buttons. Keep Back for a parent view and Close for a modal. Balance the detail title with two equal end slots and allow wrapping at larger sizes.</dd></div>
+            <div><dt>Compact layout</dt><dd>Center the 48-unit controls in a 56-unit header. Leave 24 units before the next group. At the bottom, allow 6 units around 56-unit targets and leave 8 above the safe edge. Reserve the full bar height in the scroll area.</dd></div>
+            <div><dt>Apple platforms</dt><dd>Use native toolbars and tabs for navigation. Leave room for longer titles at larger Dynamic Type sizes. Kozu uses a 48 pt touch target, above the iOS default of 44 pt. See <a class="kozu-link" href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Accessibility</a>, <a class="kozu-link" href="https://developer.apple.com/design/human-interface-guidelines/toolbars">Toolbars</a> and <a class="kozu-link" href="https://developer.apple.com/design/human-interface-guidelines/tab-bars">Tab bars</a>.</dd></div>
+            <div><dt>Implementation</dt><dd>Use the host safe area before adding the content gutter. A route is a link. A tab that switches panels in place uses the tab pattern.<pre><code>&lt;nav aria-label=&quot;Destinations&quot;&gt;
+  &lt;a href=&quot;#accounts&quot; aria-current=&quot;page&quot;&gt;Accounts&lt;/a&gt;
+  &lt;a href=&quot;#tasks&quot;&gt;Tasks&lt;/a&gt;
+  &lt;a href=&quot;#activity&quot;&gt;Activity&lt;/a&gt;
+&lt;/nav&gt;</code></pre></dd></div>
+            <div><dt>Pitfall</dt><dd>A fourth tab for a one-time command changes the meaning of the bar. Put that action beside its content.</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="guide-entry" id="conversation-thread" aria-labelledby="conversation-thread-title" tabindex="-1" data-search="message thread chat composer reply bubble avatar status sent received text field">
+        <h3 id="conversation-thread-title">Conversation</h3>
+        <p class="guide-choice">Group consecutive messages by speaker. Leave a larger gap where the speaker changes. Keep a single portrait beside the last bubble.</p>
+        <div class="guide-stage app-stage"><ol class="kozu-thread" aria-label="Dinner plans">
+          <li><span class="kozu-sr">Morgan Lee</span><span>I checked both calendars.</span><span>Does Friday work for you?</span></li>
+          <li data-side="sent"><span class="kozu-sr">Sam Rivera</span><span>Yes, let’s meet at seven.</span></li>
+        </ol></div>
+        <a class="kozu-link pattern-link" href="index.html#conversation">Add a message <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <details class="kozu-accordion guide-notes">
+          <summary><span>Usage and code <span class="kozu-sr">for conversation</span></span></summary>
+          <dl>
+            <div><dt>Anatomy</dt><dd>Use a 32-unit portrait, an 8-unit gap to the text and a 6-unit gap between messages. Leave 16 units between speakers. Use 16/22 for short messages and 17 for longer paragraphs.</dd></div>
+            <div><dt>Variants and states</dt><dd>Use neutral bubbles for incoming messages and sky for sent messages. Give a failed message a visible retry action and keep the composed text.</dd></div>
+            <div><dt>Input and accessibility</dt><dd>Include the speaker name in the reading order. Group new messages in a named log. Keep keyboard focus in the composer on send.</dd></div>
+            <div><dt>Implementation</dt><dd>Place each message in its own span. Render user input as text.<pre><code>&lt;ol class=&quot;kozu-thread&quot; role=&quot;log&quot; aria-label=&quot;Dinner plans&quot;&gt;
+  &lt;li data-side=&quot;sent&quot;&gt;&lt;span class=&quot;kozu-sr&quot;&gt;You&lt;/span&gt;
+    &lt;span&gt;See you at seven.&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre></dd></div>
+            <div><dt>Pitfall</dt><dd>An avatar alone leaves the speaker ambiguous for someone using a screen reader.</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="guide-entry" id="daily-brief" aria-labelledby="daily-brief-title" tabindex="-1" data-search="agenda card weather status time daily briefing reports events">
+        <h3 id="daily-brief-title">Daily briefing</h3>
+        <p class="guide-choice">Lead with the date and event count. Give each event a time, a short title and a single action. Put supporting conditions last.</p>
+        <div class="guide-stage app-stage"><div class="kozu-brief"><strong>Friday, November 20</strong><p>San Francisco · 2 events</p>
+          <div><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-calendar"></use></svg><div><strong>10 AM · Design review</strong><p>Bring the updated wireframes.</p></div></div>
+          <div><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-clock"></use></svg><div><strong>7 PM · Dinner with Sam</strong><p>Meet at the Ferry Building.</p></div></div>
+          <div class="weather"><strong>16°</strong><div><strong>Sunny until noon</strong><p>Rain after 3 PM · 60%</p></div></div>
+        </div></div>
+        <a class="kozu-link pattern-link" href="index.html#briefing">Open the briefing <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <details class="kozu-accordion guide-notes">
+          <summary><span>Usage and code <span class="kozu-sr">for daily briefing</span></span></summary>
+          <dl>
+            <div><dt>Anatomy</dt><dd>Use a 24-unit corner radius, 20-unit inset and 22 units between event groups. Align each icon with the first line of its event.</dd></div>
+            <div><dt>Variants and states</dt><dd>For an empty schedule, show the date and a clear empty state. Show the last update time with stale information.</dd></div>
+            <div><dt>Input and accessibility</dt><dd>Use localized dates, time zones and temperatures. Keep the time and event together in the reading order. Announce any substantive update once.</dd></div>
+            <div><dt>Implementation</dt><dd>Give the summary its own heading. Use a machine-readable time for each event.<pre><code>&lt;section class=&quot;kozu-brief&quot; aria-labelledby=&quot;today&quot;&gt;
+  &lt;h3 id=&quot;today&quot;&gt;Friday, November 20&lt;/h3&gt;
+  &lt;p&gt;&lt;time datetime=&quot;19:00&quot;&gt;7 PM&lt;/time&gt; · Dinner with Sam&lt;/p&gt;
+&lt;/section&gt;</code></pre></dd></div>
+            <div><dt>Pitfall</dt><dd>Avoid a transparent panel behind dense agenda text when scrolling content could reduce contrast.</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="guide-entry" id="option-list" aria-labelledby="option-list-title" tabindex="-1" data-search="options radio compare list pick selection hotel cost nearby stay choices">
+        <h3 id="option-list-title">Single-choice list</h3>
+        <p class="guide-choice">Align alternatives in a column. Keep price, distance and terms in the same order. Select a row before confirming the choice.</p>
+        <div class="guide-stage app-stage"><fieldset class="guide-options"><legend>Nearby stays</legend>
+          <label class="kozu-option"><input type="radio" name="demo-stay" value="Bayside Inn" checked><span class="option-tile"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-map-pin"></use></svg></span><span><strong>Bayside Inn</strong><span>$168 per night</span><small>5 min walk · Breakfast included</small></span><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-check"></use></svg></label>
+          <label class="kozu-option"><input type="radio" name="demo-stay" value="Pier House"><span class="option-tile"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-home"></use></svg></span><span><strong>Pier House</strong><span>$192 per night</span><small>8 min walk · Free cancellation</small></span><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-check"></use></svg></label>
+          <label class="kozu-option"><input type="radio" name="demo-stay" value="Pacific Hotel"><span class="option-tile"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-landmark"></use></svg></span><span><strong>Pacific Hotel</strong><span>$215 per night</span><small>12 min walk · Waterfront</small></span><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-check"></use></svg></label>
+        </fieldset></div>
+        <a class="kozu-link pattern-link" href="index.html#stays">Compare and save a stay <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <details class="kozu-accordion guide-notes">
+          <summary><span>Usage and code <span class="kozu-sr">for single-choice list</span></span></summary>
+          <dl>
+            <div><dt>Anatomy</dt><dd>A 44-unit tile leads the row. The middle column holds the name, price and context. Reserve the trailing column for a check.</dd></div>
+            <div><dt>Variants and states</dt><dd>Use one radio group for mutually exclusive options. Let the selection update a separate commit button. Mark unavailable items and explain why.</dd></div>
+            <div><dt>Input and accessibility</dt><dd>Use a fieldset with a visible legend and a label for the whole row. Arrow keys move between options. The check and the radio state identify the choice without color.</dd></div>
+            <div><dt>Implementation</dt><dd>All options in one list share a radio name. Keep submission on a separate button.<pre><code>&lt;label class=&quot;kozu-option&quot;&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;stay&quot; value=&quot;pier&quot;&gt;
+  &lt;span class=&quot;option-tile&quot;&gt;P&lt;/span&gt;
+  &lt;span&gt;&lt;strong&gt;Pier House&lt;/strong&gt;&lt;span&gt;$192 per night&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;kozu-icon&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;
+&lt;/label&gt;</code></pre></dd></div>
+            <div><dt>Pitfall</dt><dd>A selected item is a preference. Only an explicit action should commit it.</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="guide-entry" id="goal-checklist" aria-labelledby="goal-checklist-title" tabindex="-1" data-search="step count checklist task progress completion done goal checkboxes">
+        <h3 id="goal-checklist-title">Goal checklist</h3>
+        <p class="guide-choice">Put the remaining work beside the progress value. Let people check or reopen a step without losing the rest of the plan.</p>
+        <div class="guide-stage app-stage"><div class="guide-goal">
+          <div class="kozu-goal"><div class="section-heading"><strong>Trip planning</strong></div>
+            <div><strong role="status">2 of 3</strong><progress class="kozu-track" value="2" max="3" aria-label="Trip planning"></progress></div>
+          </div>
+          <fieldset class="kozu-checklist"><legend class="kozu-sr">Trip steps</legend>
+            <label><input type="checkbox" checked><span>Choose dates</span></label>
+            <label><input type="checkbox" checked><span>Book flights</span></label>
+            <label><input type="checkbox"><span>Schedule the airport ride</span></label>
+          </fieldset>
+        </div></div>
+        <a class="kozu-link pattern-link" href="index.html#goal">Try all six steps <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <details class="kozu-accordion guide-notes">
+          <summary><span>Usage and code <span class="kozu-sr">for goal checklist</span></span></summary>
+          <dl>
+            <div><dt>Anatomy</dt><dd>Set the step count in 15-unit type and align the center of the 8-unit track to the center of the count. Keep the whole checklist row tappable.</dd></div>
+            <div><dt>Variants and states</dt><dd>Derive the fraction from completed steps divided by total steps. For zero steps, show an empty state. At completion, leave the steps available for review.</dd></div>
+            <div><dt>Input and accessibility</dt><dd>Use an accessible name on the progress element and announce the new count once. A checkbox exposes the state of each step.</dd></div>
+            <div><dt>Implementation</dt><dd>Read the current checkbox states when the list changes. For financial goals, substitute the amount saved and the target.<pre><code>&lt;progress class=&quot;kozu-track&quot; aria-label=&quot;Trip planning&quot;
+  max=&quot;3&quot; value=&quot;2&quot;&gt;2 of 3&lt;/progress&gt;</code></pre></dd></div>
+            <div><dt>Pitfall</dt><dd>A step index can include the active step. Count only completed steps when setting the fill.</dd></div>
+          </dl>
+        </details>
+      </article>
+      <article class="guide-entry" id="suggestion-feed" aria-labelledby="suggestion-feed-title" tabindex="-1" data-search="suggestions filter chips reminders action proposal schedule travel recommendation categories">
+        <h3 id="suggestion-feed-title">Suggestions</h3>
+        <p class="guide-choice">Name the change first. Explain its effect and give the reader a choice. A filter changes which suggestions are visible.</p>
+        <div class="guide-stage app-stage"><div class="guide-ideas">
+          <div class="kozu-filters" role="group" aria-label="Suggestion category">
+            <button type="button" class="kozu-button" data-topic="all" aria-pressed="true">All</button>
+            <button type="button" class="kozu-button" data-topic="schedule" aria-pressed="false">Schedule</button>
+            <button type="button" class="kozu-button" data-topic="travel" aria-pressed="false">Travel</button>
+          </div>
+          <div class="kozu-suggestion" data-item="schedule"><div class="suggestion-kind"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-calendar"></use></svg><span>Schedule</span></div>
+            <h4>Your flight leaves earlier. Move the ride?</h4><p>Departure changed from 10:30 to 9:10.</p>
+          </div>
+          <div class="kozu-suggestion" data-item="travel"><div class="suggestion-kind" data-tone="mint"><svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-wallet"></use></svg><span>Travel</span></div>
+            <h4>Check in for tomorrow’s flight.</h4><p>Keep your booking number nearby.</p>
+          </div>
+          <span class="kozu-sr" role="status"></span>
+        </div></div>
+        <a class="kozu-link pattern-link" href="index.html#suggestions">Filter suggestions <svg class="kozu-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guide-icon-arrow-up-right"></use></svg></a>
+        <details class="kozu-accordion guide-notes">
+          <summary><span>Usage and code <span class="kozu-sr">for suggestions</span></span></summary>
+          <dl>
+            <div><dt>Anatomy</dt><dd>Place a small category label above a short heading. Use a second line for the reason. Give each filter a 48-unit hit area.</dd></div>
+            <div><dt>Variants and states</dt><dd>Use a filled Graphite pill for the selected filter. Wrap the row as text grows. Keep All visible so the full list is easy to restore.</dd></div>
+            <div><dt>Input and accessibility</dt><dd>Expose the current filter with aria-pressed. Announce a concise result count after the selection changes. Preserve focus on the chosen filter.</dd></div>
+            <div><dt>Implementation</dt><dd>Give the group a name and use ordinary button activation.<pre><code>&lt;div class=&quot;kozu-filters&quot; role=&quot;group&quot; aria-label=&quot;Filter&quot;&gt;
+  &lt;button class=&quot;kozu-button&quot; aria-pressed=&quot;true&quot;&gt;All&lt;/button&gt;
+  &lt;button class=&quot;kozu-button&quot; aria-pressed=&quot;false&quot;&gt;Travel&lt;/button&gt;
+&lt;/div&gt;</code></pre></dd></div>
+            <div><dt>Pitfall</dt><dd>A proposal to move a calendar event needs an explicit confirmation before the event changes.</dd></div>
+          </dl>
         </details>
       </article>
     </div>
@@ -666,7 +846,7 @@
           <dl><div><dt>Anatomy</dt><dd>Pair compact wording with an optional distinctive mark. Use restrained tint, a pill shape, and enough padding for localized text to wrap without clipping.</dd></div>
 <div><dt>Variants and states</dt><dd>Use neutral, informational, attention, and recovery treatments. For counts above a cap, expose the complete count where it matters.</dd></div>
 <div><dt>Input and accessibility</dt><dd>Keep passive badges outside the Tab order. Include the badge meaning in the adjacent control’s name or description where needed. Announce changes only when the task benefits from them.</dd></div>
-<div><dt>Implementation</dt><dd>Use a tone and plain-language state.<pre><code>&lt;span class=&quot;kozu-badge&quot; data-tone=&quot;success&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt; Recovered&lt;/span&gt;</code></pre></dd></div>
+<div><dt>Implementation</dt><dd>Use a tone and plain-language state.<pre><code>&lt;span class=&quot;kozu-badge&quot; data-tone=&quot;success&quot;&gt;&lt;span class=&quot;kozu-icon&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt; Recovered&lt;/span&gt;</code></pre></dd></div>
 <div><dt>Pitfall</dt><dd>An unlabeled orange dot can imply several different conditions without telling anyone which occurred.</dd></div></dl>
         </details>
       </article>
@@ -883,7 +1063,7 @@
     </div>
   </section>
       <footer class="guide-footer">
-        <a class="guide-brand" href="#overview"><span class="kozu-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Kozu Group</span></a>
+        <a class="guide-brand" href="#overview"><span class="kozu-mark" aria-hidden="true"></span><span>Kozu</span></a>
         <nav aria-label="Reference files"><ul role="list"><li><a href="../docs/foundations.md">Foundations</a></li><li><a href="../docs/platforms.md">Platforms</a></li><li><a href="../docs/patterns.md">Patterns</a></li><li><a href="../docs/components.md">Component reference</a></li><li><a href="../Kozu.tokens.json">Design tokens</a></li><li><a href="../Kozu%20Universal%20UI%20Kit.figcraft">Editable UI kit</a></li><li><a href="index.html">Product demos</a></li></ul></nav>
       </footer>
     </main>

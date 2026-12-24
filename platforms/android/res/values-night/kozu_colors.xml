@@ -19,4 +19,9 @@
     <color name="kz_chart_gold">#DBAB06</color>
     <color name="kz_chart_violet">#CA97FE</color>
     <color name="kz_chart_rose">#FE899A</color>
+    <color name="kz_group">#202732</color>
+    <color name="kz_message">#173952</color>
+    <color name="kz_confirmation">#163E34</color>
+    <color name="kz_selection">#FCFCFC</color>
+    <color name="kz_on_selection">#141A23</color>
 </resources>

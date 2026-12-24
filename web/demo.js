@@ -37,15 +37,23 @@ function wireTabs(tablist, activate) {
 }
 
 function wirePanels(tablist) {
+  const offsets = new Map();
   const panels = Array.from(tablist.querySelectorAll('[role="tab"]'), (tab) => byId(tab.getAttribute("aria-controls")));
   wireTabs(tablist, (tab) => {
     const active = byId(tab.getAttribute("aria-controls"));
+    const previous = panels.find(panel => !panel.hidden);
+    if (tablist === workspaceTabs) offsets.set(previous, window.scrollY);
     for (const panel of panels) panel.hidden = panel !== active;
+    if (tablist === workspaceTabs) {
+      document.body.dataset.view = active.id;
+      byId("workspace-context").textContent = { accounts: "Alex Morgan", tasks: "Personal", activity: "Operations" }[active.id];
+      window.scrollTo(0, offsets.get(active) || 0);
+    }
   });
 }
 
 const workspaceTabs = document.querySelector(".workspace-tabs");
-const tabletRail = matchMedia("(600px <= width < 1024px)");
+const tabletRail = matchMedia("(width >= 600px)");
 function setTabOrientation() {
   workspaceTabs.setAttribute("aria-orientation", tabletRail.matches ? "vertical" : "horizontal");
 }
@@ -376,3 +384,117 @@ reportToggle.addEventListener("click", () => {
   reportToggle.lastElementChild.textContent = report.hidden ? "View report" : "Hide report";
 });
 showIncident(currentEnvironment);
+
+// Each detail keeps its controls and state when the user opens another example.
+const detail = byId("task-detail");
+const examples = new Map([...detail.querySelectorAll("[data-example]")].map(el => [el.dataset.example, el]));
+const trail = [];
+function showExample(name) {
+  const next = examples.get(name);
+  if (!next) return;
+  for (const panel of examples.values()) panel.hidden = panel !== next;
+  detail.dataset.view = name;
+  byId("detail-name").textContent = next.dataset.title;
+  byId("detail-more").hidden = name === "menu";
+  byId("detail-back").setAttribute("aria-label", trail.length ? "Back" : "Close");
+  byId("detail-back").querySelector("use").setAttribute("href", trail.length ? "#icon-chevron-left" : "#icon-close");
+  if (!detail.open) detail.showModal();
+  detail.scrollTop = 0;
+  byId("detail-back").focus({ preventScroll: true });
+}
+function openExample(name) {
+  if (detail.open) {
+    trail.push({ name: detail.dataset.view, focus: document.activeElement, top: detail.scrollTop });
+  }
+  showExample(name);
+}
+document.addEventListener("click", event => {
+  const trigger = event.target.closest("[data-open]");
+  if (trigger) openExample(trigger.dataset.open);
+});
+byId("detail-more").addEventListener("click", () => openExample("menu"));
+byId("detail-back").addEventListener("click", () => {
+  const previous = trail.pop();
+  if (!previous) return detail.close();
+  showExample(previous.name);
+  detail.scrollTop = previous.top;
+  previous.focus.focus({ preventScroll: true });
+});
+detail.addEventListener("close", () => {
+  trail.length = 0;
+  if (examples.has(location.hash.slice(1))) history.replaceState(null, "", location.href.split("#")[0]);
+});
+byId("switch-theme").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  byId("theme-label").textContent = dark ? "Use light appearance" : "Use dark appearance";
+  byId("switch-theme").querySelector("use").setAttribute("href", dark ? "#icon-sun" : "#icon-moon");
+});
+byId("agents-view").addEventListener("click", () => {
+  const agent = agents.find(a => a.open) || agents[0];
+  agent.open = true;
+  agent.querySelector("summary").focus();
+});
+byId("chat-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = event.currentTarget.querySelector("input");
+  if (!input.value.trim()) return input.focus();
+  const message = document.createElement("li");
+  message.dataset.side = "sent";
+  const who = document.createElement("span");
+  who.className = "kozu-sr";
+  who.textContent = "You";
+  const text = document.createElement("span");
+  text.textContent = input.value.trim();
+  message.append(who, text);
+  byId("dinner-thread").append(message);
+  input.value = "";
+  input.focus({ preventScroll: true });
+  message.scrollIntoView({ block: "center" });
+});
+const stay = byId("stay-form");
+stay.addEventListener("change", () => {
+  stay.querySelector("button").textContent = "Save " + stay.elements.hotel.value;
+  byId("saved-stay").textContent = "";
+});
+stay.addEventListener("submit", event => {
+  event.preventDefault();
+  byId("saved-stay").textContent = stay.elements.hotel.value + " saved to your trip.";
+});
+const steps = [...document.querySelectorAll(".kozu-checklist input")];
+const stepMeter = document.querySelector(".kozu-goal progress");
+const finish = byId("step-action");
+function updateChecklist() {
+  const count = steps.filter(step => step.checked).length;
+  const remaining = steps.length - count;
+  stepMeter.max = steps.length;
+  stepMeter.value = count;
+  byId("step-count").textContent = count + " of " + steps.length;
+  byId("step-status").textContent = remaining ? remaining + (remaining === 1 ? " step left" : " steps left") : "Ready to go";
+  finish.textContent = remaining ? "Finish plan" : "View trip";
+}
+for (const step of steps) step.addEventListener("change", updateChecklist);
+finish.addEventListener("click", () => {
+  if (steps.every(step => step.checked)) return openExample("briefing");
+  steps.forEach(step => { step.checked = true; });
+  updateChecklist();
+});
+byId("reset-goal").addEventListener("click", () => {
+  steps.forEach(step => { step.checked = step.defaultChecked; });
+  updateChecklist();
+});
+const filters = document.querySelectorAll("[data-filter]");
+for (const filter of filters) filter.addEventListener("click", () => {
+  for (const button of filters) button.setAttribute("aria-pressed", String(button === filter));
+  for (const item of detail.querySelectorAll("[data-category]")) {
+    item.hidden = filter.dataset.filter !== "all" && item.dataset.category !== filter.dataset.filter;
+  }
+});
+const requestedView = location.hash.slice(1);
+if (examples.has(requestedView)) {
+  byId("tab-tasks").click();
+  byId("tab-tasks").focus();
+  openExample(requestedView);
+} else if (["accounts", "tasks", "activity"].includes(requestedView)) {
+  byId("tab-" + requestedView).click();
+}

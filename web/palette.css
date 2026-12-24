@@ -100,6 +100,11 @@
   --kz-chart-gold: #8F6F06;
   --kz-chart-violet: #8E51C4;
   --kz-chart-rose: #C03F5A;
+  --kz-group: #F6F7F9;
+  --kz-message: #D6F3FF;
+  --kz-confirmation: #D5F4E4;
+  --kz-selection: #141A23;
+  --kz-on-selection: #FFFFFF;
   --kz-frost-control: rgb(252 252 252 / 42%);
   --kz-frost-card: rgb(252 252 252 / 52%);
   --kz-frost-overlay: rgb(252 252 252 / 70%);
@@ -125,6 +130,11 @@
   --kz-chart-gold: #DBAB06;
   --kz-chart-violet: #CA97FE;
   --kz-chart-rose: #FE899A;
+  --kz-group: #202732;
+  --kz-message: #173952;
+  --kz-confirmation: #163E34;
+  --kz-selection: #FCFCFC;
+  --kz-on-selection: #141A23;
   --kz-frost-control: rgb(13 23 38 / 34%);
   --kz-frost-card: rgb(13 23 38 / 44%);
   --kz-frost-overlay: rgb(13 23 38 / 60%);
@@ -151,6 +161,11 @@
     --kz-chart-gold: #DBAB06;
     --kz-chart-violet: #CA97FE;
     --kz-chart-rose: #FE899A;
+    --kz-group: #202732;
+    --kz-message: #173952;
+    --kz-confirmation: #163E34;
+    --kz-selection: #FCFCFC;
+    --kz-on-selection: #141A23;
     --kz-frost-control: rgb(13 23 38 / 34%);
     --kz-frost-card: rgb(13 23 38 / 44%);
     --kz-frost-overlay: rgb(13 23 38 / 60%);

@@ -1,4 +1,4 @@
-/* Kozu semantic components. Load after kozu.css and palette.css. */
+/* Load after kozu.css, which imports the palette. */
 :root {
   --kozu-hit: max(48px, var(--kozu-target, 48px));
   --kozu-gap: .5rem;

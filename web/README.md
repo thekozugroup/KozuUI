@@ -6,15 +6,25 @@ Open [the workspace](index.html) or [the design guide](guide.html) in a browser.
 - **Tasks** includes the composer and the Inbox, Flow and Scout agents. Expand an agent to pause, resume or advance it. Start and stop the listening preview to see the waveform and get a sample transcription.
 - **Activity** includes the incident timeline, environment picker, replay control and report. Move the replay control to show a specific step in the incident.
 
+## App patterns
+
+[Navigation](index.html#menu) · [Conversation](index.html#conversation) · [Briefing](index.html#briefing) · [Stay options](index.html#stays) · [Checklist](index.html#goal) · [Suggestions](index.html#suggestions)
+
+Choose a destination with the lower tab bar. At 600 CSS pixels the same labels move to a vertically centered rail. From 840 pixels the labels sit beside the icons. The demo preserves the selected view, form controls and scroll offset when switching destinations. The menu opens a detail dialog. Back restores focus and scroll within that dialog. Close or Escape returns to the workspace.
+
+The [guide](guide.html#everyday) contains 46 entries, including six app patterns. Search by name or use, open Usage and code, then follow an example link. Use the appearance control to compare the same component in light and dark modes.
+
 ## Shared materials and type
 
-The workspace uses blue-to-jade textured fields, white reading surfaces and layered navy panels. In Accounts, compare the translucent account chip on the textured header with the opaque transaction sheet. In Tasks, compare the glass agent list with the white composer.
+The reading area is plain. A local tint fades within the top 210 CSS pixels. The identity, menu and bottom tabs use backdrop blur over that tint or scrolling content. Keep lists on a quiet group fill and reserve the dark filter pill for the current view. A 40-pixel visible filter retains a 48-pixel click region. Use [the compact layout](../docs/foundations.md#compact-screen) for insets and safe areas.
 
 [The palette](palette.css) defines Orange, Green, Blue, Gold, Violet and Rose, and the neutral Graphite ramp. It supplies shared `--kz-*` interaction and status roles. Blue is used for action and information, orange for attention, and green for recovery. Gold, Violet and Rose are available for comparative series. The palette also defines focus colors for each context.
 
-[The stylesheet](kozu.css) imports the palette. Choose `data-theme="light"` for white surfaces or `data-theme="dark" data-surface="navy"` for the workspace's navy surfaces. The semantic `--kozu-*` aliases supply the local action, control, focus and status colors. For Tailwind CSS v4 projects, import [kozu.tailwind.css](kozu.tailwind.css) after Tailwind.
+[The stylesheet](kozu.css) imports the palette. Choose `data-theme="light"` for white surfaces or `data-theme="dark"` for a dark workspace. The semantic `--kozu-*` aliases supply the local action, control, focus and status colors. For Tailwind CSS v4 projects, import [kozu.tailwind.css](kozu.tailwind.css) after Tailwind.
 
 Inter is used for body text, controls and financial values. Helvetica Neue is used for compact display and voice headings and falls back to Inter and system sans. Telemetry values use Menlo with a system monospace fallback. The bundled Inter and Lucide symbols retain their licenses. [Inter license](../Fonts/OFL-Inter.txt) · [Lucide license](../Icons/LICENSE.txt)
+
+For app content use `--kz-group`, `--kz-message` and `--kz-confirmation`. Pair `--kz-selection` with `--kz-on-selection` for a high-contrast filter. The equivalent Tailwind colors are `kozu-group`, `kozu-message`, `kozu-confirmation`, `kozu-filter` and `kozu-on-filter`. A selected navigation tab uses the lighter `--kozu-selection` background and action-colored label.
 
 ## Accessibility
 
@@ -38,4 +48,4 @@ Load [dot-grid.js](dot-grid.js) with `defer` alongside `kozu.css`. Give the grid
 
 ## Browser regression
 
-Run `node web/check.mjs /path/to/task-scratch` with Node.js 22+ and Chrome. Use `CHROME` to override the Chrome binary path. Add `--capture` for screenshots, including the same Tasks workspace with glass and with opaque fills. The test loads the local entry, measures contrast against the brightest and darkest rendered pixels in glass samples, checks keyboard and pointer interactions and dot geometry, and verifies adaptive layouts at 320px, 390px, 600px, 768px and 1440px. It also checks 200% text at compact and tablet widths. The temporary Chrome profile is removed on exit.
+Run `node web/check.mjs /path/to/task-scratch` with Node.js 22+ and Chrome. Use `CHROME` to override the Chrome binary path. Add `--capture` for screenshots, including the same Tasks workspace with glass and with opaque fills. The test loads the local entry, measures contrast against the brightest and darkest rendered pixels in glass samples, checks keyboard and pointer interactions and dot geometry, and verifies adaptive layouts at 320px, 390px, 600px, 768px and 1440px. It also checks 200% text at compact and tablet widths. The checks include filter changes, saved choices, goal progress, dialog focus return, literal chat input, dark focus and large-text navigation. The guide runs at 100% and 200% with its usage notes expanded. The temporary Chrome profile is removed on exit.

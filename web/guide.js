@@ -82,7 +82,7 @@ const searchIndex = [
 ];
 function renderSearch() {
   const term = query.value.trim().toLowerCase();
-  const words = term.split(/s+/).filter(Boolean);
+  const words = term.split(/\s+/).filter(Boolean);
   const matching = words.length
     ? searchIndex.filter(({ title, group, keywords }) =>
         words.every((word) => `${title} ${group} ${keywords}`.toLowerCase().includes(word)))
@@ -430,4 +430,23 @@ waveMode.addEventListener("click", () => {
   const isWide = waveMode.getAttribute("aria-pressed") !== "true";
   listening.querySelector("[data-dot-grid]").dataset.dotGrid = isWide ? "waveform" : "listening";
   waveMode.setAttribute("aria-pressed", String(isWide));
+});
+
+const goalDemo = document.querySelector(".guide-goal");
+goalDemo.addEventListener("change", () => {
+  const count = all("input:checked", goalDemo).length;
+  const progress = goalDemo.querySelector("progress");
+  progress.value = count;
+  goalDemo.querySelector("[role=status]").textContent = count + " of " + progress.max;
+});
+const ideasDemo = document.querySelector(".guide-ideas");
+ideasDemo.addEventListener("click", (event) => {
+  const filter = event.target.closest("[data-topic]");
+  if (!filter) return;
+  for (const button of all("[data-topic]", ideasDemo)) button.setAttribute("aria-pressed", String(button === filter));
+  for (const card of all("[data-item]", ideasDemo)) {
+    card.hidden = filter.dataset.topic !== "all" && card.dataset.item !== filter.dataset.topic;
+  }
+  const count = all("[data-item]:not([hidden])", ideasDemo).length;
+  ideasDemo.querySelector("[role=status]").textContent = count === 1 ? "1 suggestion" : count + " suggestions";
 });

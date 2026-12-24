@@ -1,25 +1,32 @@
-Kozu UI review guide
+Kozu Group  /  Design system 3.0
 
-Open Kozu Universal UI Kit.figcraft to inspect and edit the kit in FigCraft. Open Kozu Universal UI Kit.pdf to review the boards in order. The Previews folder contains a PNG for each board.
+Open Kozu Universal UI Kit.pdf. Choose Contents on page 1 or use the bookmark sidebar.
+The PDF links move between boards. Use web/index.html to enter text or change values.
 
-Start on the cover. Select the account, task or service-health card in the workspace overview, or use the library links. Use FigCraft presentation mode to try the sample interactions. To review the browser prototype, open web/index.html and choose a destination in the navigation.
+Start with the layout
+  03   Account overview and labeled bottom navigation
+  14   Task status, filters and agent progress
+  20   Incident command and recent activity
+  58   Compact screen measurements
+  59   Dark appearance and content contrast
 
-Accounts
-Start with 03 Accounts — Account home. Open Analytics and switch time ranges. Try Pay and Request. Check the balance baseline and number alignment. Compare the weekly update and home-screen widgets with the phone layouts.
+Try the five task patterns in web/index.html
+  Open the top-right menu. Choose a view and use Back to return.
+  47   Read Morgan and Sam’s messages. Type a reply in the local demo.
+  48   Open the evening event from the morning briefing.
+  49   Compare stays and save one option. See the saved state on page 54.
+  50   Check the remaining steps. Compare the completed state on page 53.
+  51   Filter suggestions by schedule or travel.
 
-Tasks
-Start with 13 Tasks — Listening. Stop listening, review and queue a sample task, then expand the agent details. Page 06 shows the listening animation, its steady reduced-motion state and determinate progress with an exact percentage. Compare dot matrices at different widths. Look for whole columns, equal left and right margins, and even spacing in both directions. In progress samples, count all visible dots, including trailing dim dots. Verify that progress fills each column top then bottom from the leading edge and that 0% is fully dim and 100% fully lit.
+Inspect the system
+  02, 32–36   Type, colors, spacing and materials
+  23, 30, 45–46   Whole-dot progress, wide listening and Reduce Motion
+  24–27, 37–43, 55–57   Reusable components
+  28–30, 44   Host adaptations, safe areas and focus
+  31   Icons
+  60   Chapter index
 
-Activity
-Follow Command, Investigating and 22 Activity — Resolved incident. Check the order of the command, evidence and outcome. Review event times, the histogram and the report action. Check that each status is clear from its label and glyph.
-
-Design handbook
-Start with docs/foundations.md for tokens, geometry and the frost versus opaque comparison. Use docs/platforms.md for host adaptations and release checks, docs/patterns.md for workflows and states, and docs/components.md for component specifications. Open web/guide.html to try the interactive specimens.
-
-Components and platforms
-Page 07 contains reusable components. Page 08 covers TV, watch, widget and wide desktop layouts. Page 09 shows the icon library. Component specimen pages follow it.
-
-Include the page, board, control and state in review feedback. For layout or interaction issues, add the viewport or device and the input method. Verify accessibility, text scaling and native input on the target host.
-
-PDF review points
-Page 23 shows the task progress rows with equal side insets. Page 30 shows the wide listening input. Page 36 compares light and dark frost against solid fills. Pages 45–46 show the responsive waveform and its Reduce Motion state.
+Open web/guide.html to search components, change appearance or inspect code.
+Open Kozu Universal UI Kit.figcraft to edit the masters and instances.
+Use Kozu.tokens.json and the docs folder to implement each pattern.
+The local examples use sample data. They do not send messages, book stays or move money.

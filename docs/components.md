@@ -2,7 +2,7 @@
 
 [Interactive guide](../web/guide.html) · [Foundations](foundations.md) · [Platforms](platforms.md) · [Patterns](patterns.md) · [Tokens](../Kozu.tokens.json) · [Editable kit](../Kozu%20Universal%20UI%20Kit.figcraft)
 
-Use these entries to choose a component, specify its behavior, and check its implementation. On the web, load `kozu.css`, `palette.css`, and `components.css` in that order. Copy the native HTML structure in each example and connect it to application state. For dot grids, also load `web/dot-grid.js` with `defer`. A CSS class supplies appearance. The example identifies behavior that needs a browser or application handler. Test with the real label, content, locale, and screen size you ship.
+Use these entries to choose a component, specify its behavior, and check its implementation. On the web, load `kozu.css` followed by `components.css`. The first stylesheet imports `palette.css`. Copy the native HTML structure in each example and connect it to application state. For dot grids, also load `web/dot-grid.js` with `defer`. A CSS class supplies appearance. The example identifies behavior that needs a browser or application handler. Test with the real label, content, locale, and screen size you ship.
 
 Use a 48-unit minimum touch target by default. A compact pointer target may be 32 units when the host has no touch requirement. Let targets grow with text, keep focus visible through tone and weight, and keep reading order consistent with the visual layout. Verify at 200% text size, with keyboard and assistive technology, with reduced motion, and against both Paper and Ink. Place product navigation, drawers, and dismiss controls inside the host safe area.
 
@@ -94,7 +94,7 @@ Use a 48-unit minimum touch target by default. A compact pointer target may be 3
 
 ### Motion and materials
 
-**Choose.** Use static directional light, grain, or matte surfaces to establish depth. Use motion for a running process, an immediate state change, or continuity between two positions.
+**Choose.** Keep the reading surface quiet. Let a short header tint show through the top controls. Use solid surfaces for longer text and reduced transparency. Use motion for a running process, an immediate state change, or continuity between two positions.
 
 **Anatomy.** Use 28 units of backdrop blur on frosted controls, cards, and toolbars, and 40 on overlays. Start with light #FCFCFC at 42% for controls, 52% for cards and toolbars, and 70% for overlays. Start with dark #0D1726 at 34%, 44%, and 60% respectively. Keep the underlying texture visible and limit blur to the area behind the floating surface.
 
@@ -111,6 +111,217 @@ Use a 48-unit minimum touch target by default. A compact pointer target may be 3
 ```
 
 **Pitfall.** Stacking several full-width layers of backdrop blur raises rendering cost and makes the foreground harder to measure.
+
+## App patterns
+
+The [live examples](../web/guide.html#everyday) demonstrate each layout with local data. The snippets provide the underlying structure for the web.
+
+### Top bar and navigation
+
+[Usage and code](../web/guide.html#app-bars) · [Open the example](../web/index.html#accounts)
+
+Put the current context at the top. Use the same three destinations on every screen. A detail replaces the leading identity with Back or Close.
+
+**Anatomy**
+
+Leave 20 units at each side. The status tile contains a name and a short secondary line. Keep the actions in separate 48-unit circles, 8 units apart.
+
+**Variants and states**
+
+At 600 units, move the bottom tabs into a centered rail. At 840 units, show the same labels beside their icons. Keep the same destination and preserve drafts.
+
+**Input and accessibility**
+
+Name icon-only buttons. Keep Back for a parent view and Close for a modal. Balance the detail title with two equal end slots and allow wrapping at larger sizes.
+
+**Compact layout**
+
+Center 48-unit controls in a 56-unit bar and allow 24 units before the next block. Add 6 units of padding to 56-unit tab targets. Set the bar 8 units above the bottom safe area. Reserve its full height in the scroll area. See the [screen measurements](foundations.md#compact-screen).
+
+**Apple platforms**
+
+Use native toolbars and tabs for navigation. Allow room for longer titles at larger Dynamic Type sizes. Kozu uses a 48 pt touch target. The default iOS target is 44 pt. [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) · [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) · [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
+
+**Implementation**
+
+Use the host safe area before adding the content gutter. A route is a link. A tab that switches panels in place uses the tab pattern.
+
+```html
+<nav aria-label="Destinations">
+  <a href="#accounts" aria-current="page">Accounts</a>
+  <a href="#tasks">Tasks</a>
+  <a href="#activity">Activity</a>
+</nav>
+```
+
+**Pitfall**
+
+A fourth tab for a one-time command changes the meaning of the bar. Put that action beside its content.
+
+### Conversation
+
+[Usage and code](../web/guide.html#conversation-thread) · [Open the example](../web/index.html#conversation)
+
+Group consecutive messages by speaker. Leave a larger gap where the speaker changes. Keep a single portrait beside the last bubble.
+
+**Anatomy**
+
+Use a 32-unit portrait, an 8-unit gap to the text and a 6-unit gap between messages. Leave 16 units between speakers. Use 16/22 for short messages and 17 for longer paragraphs.
+
+**Variants and states**
+
+Use neutral bubbles for incoming messages and sky for sent messages. Give a failed message a visible retry action and keep the composed text.
+
+**Input and accessibility**
+
+Include the speaker name in the reading order. Group new messages in a named log. Keep keyboard focus in the composer on send.
+
+**Implementation**
+
+Place each message in its own span. Render user input as text.
+
+```html
+<ol class="kozu-thread" role="log" aria-label="Dinner plans">
+  <li data-side="sent"><span class="kozu-sr">You</span>
+    <span>See you at seven.</span></li>
+</ol>
+```
+
+**Pitfall**
+
+An avatar alone leaves the speaker ambiguous for someone using a screen reader.
+
+### Daily briefing
+
+[Usage and code](../web/guide.html#daily-brief) · [Open the example](../web/index.html#briefing)
+
+Lead with the date and event count. Give each event a time, a short title and a single action. Put supporting conditions last.
+
+**Anatomy**
+
+Use a 24-unit corner radius, 20-unit inset and 22 units between event groups. Align each icon with the first line of its event.
+
+**Variants and states**
+
+For an empty schedule, show the date and a clear empty state. Show the last update time with stale information.
+
+**Input and accessibility**
+
+Use localized dates, time zones and temperatures. Keep the time and event together in the reading order. Announce any substantive update once.
+
+**Implementation**
+
+Give the summary its own heading. Use a machine-readable time for each event.
+
+```html
+<section class="kozu-brief" aria-labelledby="today">
+  <h3 id="today">Friday, November 20</h3>
+  <p><time datetime="19:00">7 PM</time> · Dinner with Sam</p>
+</section>
+```
+
+**Pitfall**
+
+Avoid a transparent panel behind dense agenda text when scrolling content could reduce contrast.
+
+### Single-choice list
+
+[Usage and code](../web/guide.html#option-list) · [Open the example](../web/index.html#stays)
+
+Align alternatives in a column. Keep price, distance and terms in the same order. Select a row before confirming the choice.
+
+**Anatomy**
+
+A 44-unit tile leads the row. The middle column holds the name, price and context. Reserve the trailing column for a check.
+
+**Variants and states**
+
+Use one radio group for mutually exclusive options. Let the selection update a separate commit button. Mark unavailable items and explain why.
+
+**Input and accessibility**
+
+Use a fieldset with a visible legend and a label for the whole row. Arrow keys move between options. The check and the radio state identify the choice without color.
+
+**Implementation**
+
+All options in one list share a radio name. Keep submission on a separate button.
+
+```html
+<label class="kozu-option">
+  <input type="radio" name="stay" value="pier">
+  <span class="option-tile">P</span>
+  <span><strong>Pier House</strong><span>$192 per night</span></span>
+  <span class="kozu-icon" aria-hidden="true">✓</span>
+</label>
+```
+
+**Pitfall**
+
+A selected item is a preference. Only an explicit action should commit it.
+
+### Goal checklist
+
+[Usage and code](../web/guide.html#goal-checklist) · [Open the example](../web/index.html#goal)
+
+Put the remaining work beside the progress value. Let people check or reopen a step without losing the rest of the plan.
+
+**Anatomy**
+
+Set the step count in 15-unit type and align the center of the 8-unit track to the center of the count. Keep the whole checklist row tappable.
+
+**Variants and states**
+
+Derive the fraction from completed steps divided by total steps. For zero steps, show an empty state. At completion, leave the steps available for review.
+
+**Input and accessibility**
+
+Use an accessible name on the progress element and announce the new count once. A checkbox exposes the state of each step.
+
+**Implementation**
+
+Read the current checkbox states when the list changes. For financial goals, substitute the amount saved and the target.
+
+```html
+<progress class="kozu-track" aria-label="Trip planning"
+  max="3" value="2">2 of 3</progress>
+```
+
+**Pitfall**
+
+A step index can include the active step. Count only completed steps when setting the fill.
+
+### Suggestions
+
+[Usage and code](../web/guide.html#suggestion-feed) · [Open the example](../web/index.html#suggestions)
+
+Name the change first. Explain its effect and give the reader a choice. A filter changes which suggestions are visible.
+
+**Anatomy**
+
+Place a small category label above a short heading. Use a second line for the reason. Give each filter a 48-unit hit area.
+
+**Variants and states**
+
+Use a filled Graphite pill for the selected filter. Wrap the row as text grows. Keep All visible so the full list is easy to restore.
+
+**Input and accessibility**
+
+Expose the current filter with aria-pressed. Announce a concise result count after the selection changes. Preserve focus on the chosen filter.
+
+**Implementation**
+
+Give the group a name and use ordinary button activation.
+
+```html
+<div class="kozu-filters" role="group" aria-label="Filter">
+  <button class="kozu-button" aria-pressed="true">All</button>
+  <button class="kozu-button" aria-pressed="false">Travel</button>
+</div>
+```
+
+**Pitfall**
+
+A proposal to move a calendar event needs an explicit confirmation before the event changes.
 
 ## Actions
 

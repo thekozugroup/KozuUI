@@ -10,6 +10,28 @@ Use a continuous sheet to group content that reads or scrolls together, such as 
 
 Keep list selection, scroll, filters and unsaved input when navigation adapts or a user returns from detail. After an item disappears, move focus to a meaningful neighbor, the list heading or another stable target. Avoid moving focus when new data arrives during reading or entry. [Apple HIG layout](https://developer.apple.com/design/human-interface-guidelines/layout) · [Apple HIG focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection)
 
+### Top bar, tabs and detail
+
+The root header pairs a Kozu mark with a concise title and optional status. Place a frequent action beside the menu. Keep overflow actions in that menu. Short filters below the title change only the current view. The three destination labels stay in the same order across bottom tabs, a rail and a sidebar.
+
+For detail, keep Back on the leading side and More on the trailing side. For a modal, use Close to dismiss it. Return focus to the control that opened it. A nested detail restores the prior selection and scroll position. Use one detail stack and one set of safe insets. See the [measurements](foundations.md#compact-screen) and [interactive header](../web/guide.html#app-bars).
+
+### Everyday tasks
+
+[Open the sample menu](../web/index.html#menu) · [Browse component examples](../web/guide.html#everyday)
+
+| View | Reading order | Interaction |
+| --- | --- | --- |
+| [Conversation](../web/index.html#conversation) | Participants, date, turns, event and reply. | Group messages by speaker. Keep drafts on return, and never move focus when a reply arrives. |
+| [Morning briefing](../web/index.html#briefing) | Date, short summary, two timed events and weather. | Open dinner plans from the final prompt. Keep each time and title together when text grows. |
+| [Stay options](../web/index.html#stays) | Request, stay dates, three comparable choices and a single action. | Use a named radio group. Selection changes the action label. Only saving confirms the selected stay. |
+| [Travel goal](../web/index.html#goal) | Trip, step count, progress, remaining work and checklist. | Checking a row changes the count and fill together. Finish plan completes the steps. Reset restores the sample. |
+| [Suggestions](../web/index.html#suggestions) | Category filters, reason, suggested action and supporting detail. | Keep the active filter visible. Offer a route back to all suggestions after narrowing the list. |
+
+**Message geometry**  Use a 32-unit portrait at the last message of a turn. Keep messages 6 units apart within a turn and turns 16 apart. Set compact messages at 16/22 with 12 vertical and 14 horizontal padding. Cap the bubble width at 286 units at the default size and round corners to 18, with a 5-unit tail on the speaker side. Keep longer reading text at 17. Use the leading side for received messages and the trailing side for sent messages. Mirror these in right-to-left layouts. Announce the speaker once per turn and make decorative portraits silent.
+
+**Feedback**  Announce one result after saving or completing a task. For an error, keep the user’s choice and provide a retry. If suggestions are empty, explain which filter is active and offer to clear it. Keep pending requests separate from completed work.
+
 ## Screen states
 
 | State | Show | Behavior and verification |

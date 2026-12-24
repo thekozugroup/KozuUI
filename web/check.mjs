@@ -41,8 +41,14 @@ try {
   let commandId = 0;
   const pending = new Map();
   const requests = [];
+  const errors = [];
   socket.addEventListener("message", ({ data }) => {
     const message = JSON.parse(data);
+    if (message.method === "Runtime.exceptionThrown") {
+      const error = message.params.exceptionDetails;
+      errors.push(error.exception?.description || error.text);
+      console.error(errors.at(-1));
+    }
     if (message.method === "Network.requestWillBeSent") requests.push(message.params.request.url);
     const callback = pending.get(message.id);
     if (!callback) return;
@@ -172,7 +178,7 @@ try {
       return {
         leftInset: meter.left - name.right, rightInset: percent.left - meter.right,
         rail: meter.width, name: name.width, percent: percent.width,
-        waveform: waveform.width, available: window.innerWidth < 600
+        waveform: waveform.width, available: waveform.top >= left.bottom
           ? box('.composer-actions').width : right.left - left.right - 16,
       };
     })()`);
@@ -190,7 +196,7 @@ try {
       const text = ${JSON.stringify(label ?? "")};
       const ink = getComputedStyle(text ? element.querySelector(text) : element).color;
       const rect = element.getBoundingClientRect();
-      return { x: Math.ceil(rect.x) + ${inset}, y: Math.ceil(rect.y) + ${inset},
+      return { x: Math.ceil(rect.x + scrollX) + ${inset}, y: Math.ceil(rect.y + scrollY) + ${inset},
         width: Math.floor(rect.width) - ${inset * 2}, height: Math.floor(rect.height) - ${inset * 2}, ink };
     })()`);
     await read(`[...$(${JSON.stringify(selector)}).children].forEach(child => child.style.visibility = 'hidden')`);
@@ -224,6 +230,7 @@ try {
 
   await send("Network.enable");
   await send("Page.enable");
+  await send("Runtime.enable");
   await viewport(1440, 960);
   await send("Page.navigate", { url: new URL("./index.html", import.meta.url).href });
   for (let attempt = 0; attempt < 80; attempt += 1) {
@@ -330,7 +337,7 @@ try {
   await assertAgentAndWaveform(1440);
   await assertDotGrid("details[open] .agent-meter", 2, 51);
   assert(await read("$('[data-dot-grid=listening]').getAnimations({ subtree: true }).length > 0"));
-  await assertGlassContrast(".agents", 22, 4.5, ".panel-note");
+  await assertGlassContrast(".task-composer", 22, 4.5, "#composer-heading");
   assert.equal(await read("getComputedStyle($('#composer-heading')).color"), await read("paint('.task-composer', '--kz-ink')"));
   await read("document.activeElement.blur()");
   await shot("tasks-desktop");
@@ -340,7 +347,11 @@ try {
   assert(still.dots.some(dot => dot.on) && still.dots.some(dot => !dot.on), "Reduced motion keeps the listening pattern");
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-transparency", value: "reduce" }] });
   assert.equal(await read("getComputedStyle($('#new-task')).backdropFilter"), "none");
-  assert.equal(await read("getComputedStyle($('.agents')).backgroundColor"), "rgb(13, 23, 38)");
+  assert.equal(await read("getComputedStyle($('.task-composer')).backgroundColor"), "rgb(252, 252, 252)");
+  for (const selector of [".workspace-tabs", ".kozu-identity", ".workspace-tools button"]) {
+    assert.equal(await read("getComputedStyle($('" + selector + "')).backdropFilter"), "none");
+    assert.equal(await read("getComputedStyle($('" + selector + "')).backgroundColor"), "rgb(252, 252, 252)");
+  }
   await shot("tasks-opaque");
   await send("Emulation.setEmulatedMedia", { features: [] });
   await read("click('#listen'); $('#task-form').requestSubmit()");
@@ -396,6 +407,9 @@ try {
       assert.equal(await read("document.documentElement.scrollWidth"), width, id + " overflow at " + width);
       const edges = await read(`[...document.querySelectorAll('button, input, textarea, summary, dialog, .kozu-card, .kozu-frost')].filter(el => el.getClientRects().length).some(el => ['Top','Right','Bottom','Left'].some(side => parseFloat(getComputedStyle(el)['border' + side + 'Width']) > 0))`);
       assert(!edges, id + " rendered an element border");
+      const rows = await read(`new Set([...document.querySelectorAll('.accounts-dock, .task-filters, .terminal-tabs')]
+        .filter(el => el.checkVisibility()).flatMap(el => [...el.children].map(b => b.offsetTop))).size`);
+      assert.equal(rows, 1, id + " filters should share one row at " + width);
       if (width < 600) {
         const smallTargets = await read(`[...document.querySelectorAll('a.workspace-guide, button, summary, input, textarea')]
           .filter(el => el.checkVisibility() && !el.disabled)
@@ -423,6 +437,12 @@ try {
     await viewport(width, 844, width < 600);
     for (const id of ["accounts", "tasks", "activity"]) {
       await read("click('#tab-" + id + "')");
+      if (width === 320 && id === "accounts") {
+        await read("window.scrollTo(0, 0)");
+        await shot("app-large");
+        assert.deepEqual(await read("[...document.querySelectorAll('.workspace-tabs span')].map(el => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)))"), [1, 1, 1]);
+        assert.equal(await read("$('.workspace-tabs').scrollWidth <= $('.workspace-tabs').clientWidth + 1"), true);
+      }
       const scrollWidth = await read("document.documentElement.scrollWidth");
       if (scrollWidth > width) {
         const overflowing = await read(`[...document.body.querySelectorAll('*')]
@@ -434,11 +454,13 @@ try {
   }
   await read("document.documentElement.style.fontSize = ''");
 
+  assert(!requests.some(url => url.includes("/Assets/Materials/")), "Full field imagery leaked into the workspace");
+  for (const tint of ["blue", "mint", "peach"]) {
+    assert(requests.some(url => url.endsWith("/Assets/Brand/kozu-" + tint + ".svg")), tint + " mark is missing");
+  }
   const materials = ["blue"];
   assert(requests.some((url) => url.endsWith("/Fonts/InterVariable.woff2")));
-  for (const image of materials) {
-    assert(requests.some((url) => url.endsWith("/Assets/Materials/" + image + ".jpg")), image + " was not requested");
-  }
+  // The optional full field remains available for the comparison specimen.
   assert(await read(`Promise.all(${JSON.stringify(materials)}.map(name => {
     const image = new Image();
     image.src = '../Assets/Materials/' + name + '.jpg';
@@ -446,6 +468,101 @@ try {
   })).then(() => true)`));
   assert(!requests.some((url) => /^https?:/.test(url)), "The local reference made a remote request");
   await viewport(390, 844, true);
+  await read("window.scrollTo(0, 0)");
+  await read("click('#tab-tasks'); window.scrollTo(0, 88); click('#tab-accounts'); click('#tab-tasks')");
+  assert.equal(await read("window.scrollY"), 88);
+  await read("window.scrollTo(0, 0)");
+  for (const theme of ["light", "dark"]) {
+    await read("document.documentElement.dataset.theme = '" + theme + "'");
+    for (const id of ["accounts", "activity", "tasks"]) {
+      await read("click('#tab-" + id + "'); window.scrollTo(0, 0)");
+      await assertGlassContrast(".kozu-identity", 8, 4.5, "#workspace-context");
+      if (theme === "dark") await shot(id + "-ink");
+    }
+    await assertGlassContrast(".workspace-tabs", 18, 4.5, "#tab-accounts");
+  }
+  await read("document.documentElement.dataset.theme = 'light'");
+  // The same header stack serves each example. Nested Back restores the exact control.
+  await read("click('#tab-tasks'); $('[data-open=menu]').focus()");
+  assert.equal(await read("document.activeElement.dataset.open"), "menu");
+  await press(" ", 32);
+  assert.equal(await read("document.activeElement.id"), "detail-back");
+  assert.equal(await read("$('#detail-back').ariaLabel"), "Close");
+  assert.equal(await read("getComputedStyle($('#task-detail'), '::backdrop').backdropFilter"), "blur(40px)");
+  await press("Tab", 9);
+  assert.equal(await read("document.activeElement.id"), "switch-theme");
+  await read("click('#switch-theme')");
+  assert.equal(await read("document.documentElement.dataset.theme"), "dark");
+  await clickAt("[data-example=menu] [data-open=goal]");
+  assert.equal(await read("$('#detail-back').ariaLabel"), "Back");
+  await shot("goal-ink");
+  await read("click('#detail-back')");
+  assert.equal(await read("document.activeElement.dataset.open"), "goal");
+  await read("click('#switch-theme')");
+  await press("Escape", 27);
+  assert.equal(await read("document.activeElement.dataset.open"), "menu");
+  assert.equal(await read("$('#task-detail').open"), false);
+  const nextFrame = () => read("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))");
+  const assertFit = async (label) => {
+    const clipping = await read(`[...document.querySelectorAll('dialog[open],dialog[open] :is(section,fieldset,.kozu-entry,.kozu-option,.kozu-checklist,label,button,.kozu-reply,h2,h3)')]
+      .filter(el => el.checkVisibility() && el.scrollWidth > el.clientWidth + 2)
+      .map(el => [el.id || el.className || el.tagName, el.scrollWidth, el.clientWidth])`);
+    assert.deepEqual(clipping, [], label);
+  };
+  for (const scale of [100, 200]) {
+    await read("document.documentElement.style.fontSize = '" + scale + "%'");
+    for (const width of [390, 320, 768]) {
+      await viewport(width, 844, width < 600);
+      await nextFrame();
+      for (const name of ["menu", "conversation", "briefing", "stays", "goal", "suggestions"]) {
+        await read(`click('[data-open=menu]'); if ('${name}' !== 'menu') click('[data-example=menu] [data-open=${name}]')`);
+        await nextFrame();
+        assert.equal(await read("$('#task-detail').dataset.view"), name);
+        assert.equal(await read("$('#task-detail').querySelectorAll('[data-example]:not([hidden])').length"), 1);
+        await assertFit(name + " at " + width + "px, text " + scale + "%");
+        const small = await read(`[...document.querySelectorAll('#task-detail :is(button, input, label)')]
+          .filter(el => el.getClientRects().length && (el.offsetWidth < 48 || el.offsetHeight < 48)).map(el => el.id || el.className || el.type)`);
+        assert.deepEqual(small, [], name + " touch targets");
+        if (width === 390 && scale === 100) await shot(name + "-detail");
+        if (width === 320 && scale === 200 && name === "goal") await shot(name + "-large");
+        await press("Escape", 27);
+        await nextFrame();
+      }
+    }
+  }
+  await read("document.documentElement.style.fontSize = ''");
+  await viewport(390, 844, true);
+  await nextFrame();
+  await read("click('[data-open=goal]'); click('.kozu-checklist label:nth-of-type(5)')");
+  assert.equal(await read("text('#step-status')"), "1 step left");
+  assert.equal(await read("$('.kozu-goal progress').value"), 5);
+  await read("click('#step-action')");
+  assert.equal(await read("text('#step-count')"), "6 of 6");
+  assert.equal(await read("$('.kozu-goal progress').position"), 1);
+  await read("click('#step-action'); click('#detail-back')");
+  assert.equal(await read("text('#step-action')"), "View trip");
+  await read("click('#reset-goal')");
+  assert.equal(await read("$('.kozu-goal progress').value"), 4);
+  await read("click('#detail-more'); click('[data-example=menu] [data-open=stays]'); click('#stay-form label:nth-of-type(2)'); click('#stay-form button')");
+  assert.match(await read("text('#saved-stay')"), /Pier House saved/);
+  await read("click('#switch-theme'); $('#detail-back').focus()");
+  await press("Tab", 9);
+  await press("Tab", 9);
+  assert.equal(await read("document.activeElement.matches('#stay-form input:checked:focus-visible')"), true);
+  for (const [property, token] of [["backgroundColor", "--kozu-focus"], ["color", "--kozu-on-focus"]]) {
+    assert.equal(await read("getComputedStyle(document.activeElement.parentElement)." + property), await read("paint('#stay-form', '" + token + "')"));
+  }
+  await shot("option-focus");
+  await read("click('#switch-theme')");
+  await read("click('#detail-back'); click('[data-example=menu] [data-open=suggestions]'); click('[data-filter=travel]')");
+  assert.deepEqual(await read("[...document.querySelectorAll('[data-category]:not([hidden])')].map(el => el.dataset.category)"), ["travel"]);
+  await read("click('#detail-back'); click('[data-example=menu] [data-open=conversation]'); $('#chat-form input').value = '<b>Seven works</b>'; $('#chat-form').requestSubmit()");
+  assert.equal(await read("text('#dinner-thread li:last-child span:last-child')"), "<b>Seven works</b>");
+  assert.equal(await read("$('#dinner-thread b')"), null);
+  await press("Escape", 27);
+  await nextFrame();
+  assert.equal(await read("$('.savings progress').position"), .45);
+
   await read("window.scrollTo(0, 0)");
   await clickAt(".workspace-guide");
   const guideReady = "location.pathname.endsWith('/guide.html') && document.querySelector('h1')?.textContent.includes('Kozu')";
@@ -458,6 +575,48 @@ try {
   await assertDotGrid(guideListening, 3);
   await read("document.querySelector('#listening-indicator [data-wave-mode]').click()");
   await assertDotGrid(guideListening, 7);
+  await read("document.fonts.ready.then(() => true)");
+  await shot("guide-mobile");
+  assert.equal(await read("document.querySelectorAll('.guide-entry').length"), 46);
+  assert.equal(await read("document.querySelectorAll('#everyday .guide-entry .guide-notes').length"), 6);
+  assert.equal(await read("Array.from(document.querySelectorAll('a[href^=\"#\"],use[href^=\"#\"]')).filter(el=>el.getAttribute('href') !== '#' && !document.getElementById(el.getAttribute('href').slice(1))).map(el=>el.getAttribute('href')).join(' ')"), "");
+  await read("document.querySelector('[data-guide-search]').click()");
+  await read("document.getElementById('guide-query').value = 'goal checklist'; document.getElementById('guide-query').dispatchEvent(new Event('input'))");
+  assert.equal(await read("document.querySelector('.guide-search-results a')?.hash"), "#goal-checklist");
+  await press("Enter", 13);
+  await nextFrame();
+  assert.equal(await read("document.activeElement.id"), "goal-checklist");
+  await read("document.querySelector('.guide-goal label:last-of-type').click()");
+  assert.equal(await read("document.querySelector('.guide-goal progress').position"), 1);
+  await read("document.querySelector('[data-topic=schedule]').click()");
+  assert.equal(await read("document.querySelector('[data-item=travel]').hidden"), true);
+  await read("document.querySelector('[data-topic=all]').click();document.querySelector('.guide-options label:nth-of-type(2)').click()");
+  assert.equal(await read("document.querySelector('.guide-options input:checked').value"), "Pier House");
+  await read("history.replaceState(null, '', location.href.split('#')[0]); window.scrollTo(0,0)");
+  await viewport(1440, 960);
+  await nextFrame();
+  await shot("guide-desktop");
+  await read("document.querySelector('[data-appearance]').click(); document.querySelector('#everyday').scrollIntoView()");
+  await nextFrame();
+  assert.equal(await read("document.documentElement.dataset.theme"), "dark");
+  await shot("guide-ink");
+  await read("document.querySelector('[data-appearance]').click(); document.querySelectorAll('.guide-notes').forEach(el => el.open=true)");
+  await nextFrame();
+  for (const scale of [100,200]) {
+    await read("document.documentElement.style.fontSize = '" + scale + "%'");
+    for (const width of [320,390,600,768,1024,1440]) {
+      await viewport(width, 844, width < 600);
+      await nextFrame();
+      const widthInfo = await read(`[document.documentElement.scrollWidth,
+        [...document.querySelectorAll('.guide-entry,.guide-stage,.guide-hero,.guide-example,.guide-tools,.guide-notes,.guide-start-card,.guide-group-head,.guide-family-jump, .guide-top-inner')]
+        .filter(el=>el.offsetWidth && el.scrollWidth > el.clientWidth+2)
+        .slice(0,20).map(el=>[el.closest('article')?.id,el.className,el.scrollWidth-el.clientWidth])]`);
+      assert.deepEqual(widthInfo, [width, []], "Guide horizontal overflow at " + width + ", text " + scale + "%");
+    }
+  }
+  assert(!requests.some(url => /^https?:/.test(url)), "The guide made a remote request");
+
+  assert.deepEqual(errors, []);
   console.log("Chrome passed workspace interactions, shared demo and guide dot geometry, glass contrast, accessibility preferences and adaptive layouts.");
 } finally {
   socket?.close();

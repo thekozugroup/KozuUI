@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
   <script src="dot-grid.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
-<body class="workspace" data-surface="navy" data-theme="dark">
+<body class="workspace">
   <svg class="kozu-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
@@ -30,36 +30,57 @@
     <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
     <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
     <symbol id="icon-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-    <symbol id="icon-analytics" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="icon-analytics" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="icon-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="icon-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
   </svg>
   <a class="kozu-skip" href="#main">Skip to content</a>
-  <header class="workspace-header kozu-field">
-    <div class="workspace-brand"><span class="kozu-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Kozu</div>
+  <header class="workspace-header">
+    <div class="workspace-identity"><span class="kozu-mark" aria-hidden="true"></span>
+      <div class="kozu-identity kozu-frost"><span class="workspace-brand">Kozu</span><span id="workspace-context">Alex Morgan</span></div>
+    </div>
     <div class="kozu-tabs workspace-tabs kozu-frost" role="tablist" aria-label="Workspace">
       <button type="button" id="tab-accounts" role="tab" aria-selected="true" aria-controls="accounts"><svg class="kozu-icon" aria-hidden="true"><use href="#icon-wallet"></use></svg><span>Accounts</span></button>
       <button type="button" id="tab-tasks" role="tab" aria-selected="false" aria-controls="tasks" tabindex="-1"><svg class="kozu-icon" aria-hidden="true"><use href="#icon-layers"></use></svg><span>Tasks</span></button>
       <button type="button" id="tab-activity" role="tab" aria-selected="false" aria-controls="activity" tabindex="-1"><svg class="kozu-icon" aria-hidden="true"><use href="#icon-analytics"></use></svg><span>Activity</span></button>
     </div>
-    <a class="workspace-guide kozu-button" href="guide.html">Design guide</a>
+    <div class="workspace-tools">
+      <a class="workspace-guide kozu-button kozu-frost" href="guide.html"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layout-grid"></use></svg><span>Design guide</span></a>
+      <button class="kozu-button kozu-frost kozu-icon-button" data-open="menu" aria-haspopup="dialog" aria-label="Open menu"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
+    </div>
   </header>
 
   <main id="main" class="workspace-main" tabindex="-1">
     <section id="accounts" class="view" role="tabpanel" aria-labelledby="tab-accounts" tabindex="0">
-      <header class="view-heading kozu-field">
+      <header class="view-heading">
         <h1 class="kozu-display">Accounts</h1>
         <div class="account-chip kozu-frost kozu-frost-control"><img class="account-photo" src="../Assets/People/alex.jpg" width="28" height="28" alt=""><div><span>Main account</span><span aria-label="Account ending in 4821">•••• 4821</span></div></div>
       </header>
 
-      <div class="accounts-sheet kozu-card" data-surface="paper" data-theme="light">
+      <div class="accounts-sheet">
         <div class="accounts-navigation">
           <div class="kozu-tabs accounts-dock" role="tablist" aria-label="Accounts views">
-            <button type="button" id="dock-home" role="tab" aria-label="Home" aria-selected="true" aria-controls="accounts-home"><svg class="kozu-icon icon-home" aria-hidden="true"><use href="#icon-home"></use></svg><span>Home</span></button>
+            <button type="button" id="dock-home" role="tab" aria-label="Overview" aria-selected="true" aria-controls="accounts-home"><svg class="kozu-icon icon-home" aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span></button>
             <button type="button" id="dock-analytics" role="tab" aria-label="Analytics" aria-selected="false" aria-controls="accounts-analytics" tabindex="-1"><svg class="kozu-icon icon-analytics" aria-hidden="true"><use href="#icon-analytics"></use></svg><span>Analytics</span></button>
-            <button type="button" id="dock-update" role="tab" aria-label="Weekly update" aria-selected="false" aria-controls="accounts-update" tabindex="-1"><svg class="kozu-icon icon-sparkles" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>Update</span></button>
+            <button type="button" id="dock-update" role="tab" aria-label="Weekly update" aria-selected="false" aria-controls="accounts-update" tabindex="-1"><svg class="kozu-icon icon-sparkles" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>Weekly</span></button>
           </div>
         </div>
         <div class="accounts-pane accounts-home" id="accounts-home" role="tabpanel" aria-labelledby="dock-home" tabindex="0">
-          <section class="balance" aria-labelledby="balance-heading">
+          <section class="balance kozu-frost" aria-labelledby="balance-heading">
             <h2 id="balance-heading">Total balance</h2>
             <p class="balance-value kozu-numeral"><span class="kozu-sr">117,450 dollars and 17 cents</span><span class="balance-amount" aria-hidden="true"><span>$117,450</span><span class="balance-cents">.17</span></span></p>
             <div class="balance-actions">
@@ -88,6 +109,11 @@
               <li data-spend="486" data-day="2026-11-04"><span class="ledger-icon tone-blue"><svg class="kozu-icon icon-shopping" aria-hidden="true"><use href="#icon-shopping"></use></svg></span><div><strong>Field Notes</strong><span>Nov 4 · 3:30 PM</span></div><span class="kozu-numeral">−$486.00</span></li>
             </ul>
           </section>
+          <section class="savings kozu-group" aria-labelledby="savings-heading">
+            <div class="section-heading"><h2 id="savings-heading">Travel fund</h2><strong class="kozu-numeral">45%</strong></div>
+            <progress class="kozu-track" value="9000" max="20000" aria-label="Travel fund" aria-valuetext="$9,000 saved of $20,000">45%</progress>
+            <div class="savings-amounts"><span>$9,000 saved</span><span>$20,000 goal</span></div>
+          </section>
         </div>
         <section class="spending accounts-pane" id="accounts-analytics" role="tabpanel" aria-labelledby="dock-analytics" tabindex="0" hidden>
           <header class="section-heading">
@@ -102,7 +128,7 @@
           <p id="spending-selection" class="spending-selection kozu-numeral"></p>
           <ul role="list" class="spending-chart" id="spending-chart" aria-label="Spending by day"></ul>
         </section>
-        <section class="weekly kozu-field accounts-pane" data-surface="navy" data-theme="dark" id="accounts-update" role="tabpanel" aria-labelledby="dock-update" tabindex="0" hidden>
+        <section class="weekly accounts-pane" id="accounts-update" role="tabpanel" aria-labelledby="dock-update" tabindex="0" hidden>
           <h2 id="weekly-heading"><svg class="kozu-icon icon-sparkles" aria-hidden="true"><use href="#icon-sparkles"></use></svg>Weekly update</h2>
           <div class="weekly-message">
             <p>Your income<br>is up <strong>20%.</strong></p>
@@ -110,7 +136,7 @@
           </div>
         </section>
       </div>
-      <dialog class="transfer-dialog" data-surface="paper" data-theme="light" id="transfer-dialog" aria-labelledby="transfer-title">
+      <dialog class="transfer-dialog" id="transfer-dialog" aria-labelledby="transfer-title">
         <form id="transfer-form">
           <header class="section-heading"><h2 id="transfer-title">Pay</h2><button class="kozu-button kozu-icon-button kozu-quiet" id="transfer-close" type="button" aria-label="Close"><svg class="kozu-icon icon-close" aria-hidden="true"><use href="#icon-close"></use></svg></button></header>
           <p class="dialog-help">Sample transaction</p>
@@ -122,14 +148,19 @@
     </section>
 
     <section id="tasks" class="view" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
-      <header class="view-heading kozu-field">
+      <header class="view-heading">
         <h1 class="kozu-display">Tasks</h1>
         <button type="button" class="kozu-button kozu-frost kozu-paired" id="new-task"><svg class="kozu-icon icon-plus" aria-hidden="true"><use href="#icon-plus"></use></svg>Add task</button>
       </header>
 
+      <div class="kozu-filters task-filters" role="group" aria-label="Task views">
+        <button type="button" class="kozu-button" aria-pressed="true" id="agents-view">Agents</button>
+        <button type="button" class="kozu-button" data-open="goal" aria-haspopup="dialog">Goals</button>
+        <button type="button" class="kozu-button" data-open="suggestions" aria-haspopup="dialog">Ideas</button>
+      </div>
       <div class="tasks-grid">
-        <section class="agents kozu-frost" aria-labelledby="agents-heading">
-          <header class="section-heading"><h2 id="agents-heading">Agents</h2><span class="panel-note" id="agent-count">3 in progress</span></header>
+        <section class="agents" aria-labelledby="agents-heading">
+          <header class="section-heading"><h2 id="agents-heading">Task progress</h2><span class="panel-note" id="agent-count">3 in progress</span></header>
           <details class="agent" data-progress="74" name="agents">
             <summary><span class="agent-icon"><svg class="kozu-icon icon-sparkles" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span><span class="agent-identity"><strong>Inbox</strong></span><span class="agent-meter" data-dot-grid="progress" aria-hidden="true"></span><span class="agent-percent kozu-numeral">74%</span><svg class="kozu-icon icon-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg><span class="agent-caption"><span>Personal assistant</span></span></summary>
             <div class="agent-detail">
@@ -151,11 +182,17 @@
               <div class="agent-actions"><span class="agent-state">In progress</span><button type="button" class="kozu-button kozu-quiet" data-agent-action="pause">Pause</button><button type="button" class="kozu-button kozu-quiet" data-agent-action="advance">+10 points</button></div>
             </div>
           </details>
+          <section class="upcoming" aria-labelledby="upcoming-title">
+            <h2 id="upcoming-title">Today</h2>
+            <button class="kozu-entry" data-open="briefing" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"></use></svg></span><span><strong>Morning briefing</strong><small>Two events today</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button class="kozu-entry" data-open="conversation" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-message-circle"></use></svg></span><span><strong>Dinner with Sam</strong><small>Friday at 7:00 PM</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button class="kozu-entry" data-open="stays" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-landmark"></use></svg></span><span><strong>Compare stays</strong><small>Three hotels near the waterfront</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+          </section>
           <p class="kozu-sr" id="agent-announcement" role="status"></p>
         </section>
 
         <div class="tasks-side">
-          <section class="task-composer kozu-card" data-surface="paper" data-theme="light" aria-labelledby="composer-heading">
+          <section class="task-composer kozu-frost" aria-labelledby="composer-heading">
             <header class="section-heading"><h2 id="composer-heading" class="kozu-display">Task composer</h2></header>
             <form id="task-form">
               <label for="task-input" class="kozu-sr">Task description</label>
@@ -172,7 +209,7 @@
             <p class="kozu-sr" id="listen-status" role="status"></p>
             <ul role="list" id="queued-tasks" class="queued-tasks" aria-label="Queued tasks" hidden></ul>
           </section>
-          <section class="connections kozu-frost" aria-labelledby="connections-heading">
+          <section class="connections kozu-group" aria-labelledby="connections-heading">
             <h2 id="connections-heading">Connected sources</h2>
             <div class="connections-row"><div class="kozu-sources" aria-hidden="true">
               <span><svg class="kozu-icon icon-mail" aria-hidden="true"><use href="#icon-mail"></use></svg></span><span><svg class="kozu-icon icon-calendar" aria-hidden="true"><use href="#icon-calendar"></use></svg></span><span><svg class="kozu-icon icon-folder" aria-hidden="true"><use href="#icon-folder"></use></svg></span>
@@ -183,12 +220,12 @@
     </section>
 
     <section id="activity" class="view" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
-      <header class="view-heading kozu-field">
+      <header class="view-heading">
         <h1 class="kozu-display">Activity</h1>
         <span class="kozu-state"><span class="dot complete" aria-hidden="true"></span>On call</span>
       </header>
 
-      <div class="terminal kozu-frost">
+      <div class="terminal">
         <div class="terminal-top">
           <div class="kozu-tabs terminal-tabs" role="tablist" aria-label="Environment">
             <button type="button" id="tab-eu" role="tab" aria-selected="true" aria-controls="incident-view" data-env="eu">prod-eu</button>
@@ -229,5 +266,90 @@
       </div>
     </section>
   </main>
+
+  <dialog class="kozu-detail" id="task-detail" aria-labelledby="detail-name">
+    <header class="kozu-topbar">
+      <button class="kozu-button kozu-icon-button kozu-frost" id="detail-back" aria-label="Back"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+      <div class="detail-title"><span class="kozu-pair" aria-hidden="true"></span><h2 id="detail-name"></h2></div>
+      <button class="kozu-button kozu-icon-button kozu-frost" id="detail-more" aria-label="More options"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-ellipsis"></use></svg></button>
+    </header>
+    <section data-example="menu" data-title="Menu" hidden>
+      <button class="kozu-entry" id="switch-theme"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-moon"></use></svg></span><span id="theme-label">Use dark appearance</span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+      <h3>Tasks</h3>
+      <button class="kozu-entry" data-open="briefing" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"></use></svg></span><span><strong>Morning briefing</strong><small>Two events today</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+      <button class="kozu-entry" data-open="conversation" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-message-circle"></use></svg></span><span><strong>Dinner with Sam</strong><small>Friday at 7:00 PM</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+      <button class="kozu-entry" data-open="stays" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-landmark"></use></svg></span><span><strong>Compare stays</strong><small>Three hotels near the waterfront</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+      <button class="kozu-entry" data-open="goal" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Travel goal</strong><small>San Francisco trip</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+      <button class="kozu-entry" data-open="suggestions" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span><span><strong>Suggestions</strong><small>Schedule and travel</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+    </section>
+    <section data-example="conversation" data-title="Morgan &amp; Sam" hidden>
+      <p class="kozu-stamp">Dinner plans<br>Today at 12:54 PM</p>
+      <ol class="kozu-thread" id="dinner-thread" role="log" aria-label="Dinner plans">
+        <li><span class="kozu-sr">Morgan Lee</span><span>I checked both calendars.</span><span>Sam is free after 6 on Friday. Does that work for you?</span></li>
+        <li data-side="sent"><span class="kozu-sr">Sam Rivera</span><span>Yes, let’s meet at seven.</span></li>
+        <li><span class="kozu-sr">Morgan Lee</span><span>The Ferry Building is close to both of you. Meet there?</span></li>
+        <li data-side="sent"><span class="kozu-sr">Sam Rivera</span><span>That sounds great.</span></li>
+      </ol>
+      <button class="kozu-entry" data-open="briefing" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"></use></svg></span><span><strong>Dinner with Sam</strong><small>Friday · 7:00 PM</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+      <form class="kozu-reply kozu-frost" id="chat-form">
+        <input type="text" aria-label="Message" placeholder="Write a message…" required maxlength="280">
+        <button class="kozu-button kozu-icon-button" aria-label="Add message to demo"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></button>
+      </form>
+    </section>
+    <section data-example="briefing" data-title="Morning briefing" hidden>
+      <p class="kozu-stamp">Friday, November 20<br>7:00 AM</p>
+      <p class="kozu-bubble">Good morning, Alex. Pack an umbrella for dinner tonight.</p>
+      <div class="kozu-brief">
+        <h3>Friday, November 20</h3><p>San Francisco · 2 events</p>
+        <div><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"></use></svg><div><strong>10:00 AM · Design review</strong><p>Bring the updated wireframes.</p></div></div>
+        <div><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-users"></use></svg><div><strong>7:00 PM · Dinner with Sam</strong><p>Meet at the Ferry Building.</p></div></div>
+        <div class="weather"><strong>16°</strong><div><strong>Sunny until noon</strong><p>Rain after 3 PM · 60%</p></div></div>
+      </div>
+      <button class="kozu-bubble" data-side="sent" data-open="conversation">Show me dinner plans.</button>
+    </section>
+    <section data-example="stays" data-title="Stay options" hidden>
+      <p class="kozu-bubble" data-side="sent">Find me a hotel within walking distance of the waterfront.</p>
+      <form id="stay-form">
+        <fieldset><legend>Three nearby stays</legend><p>Dec 20 – 22 · One room for two</p>
+          <label class="kozu-option"><input type="radio" name="hotel" value="Bayside Inn" checked><span class="option-tile"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-map-pin"></use></svg></span><span><strong>Bayside Inn</strong><span>$168 per night</span><small>5 min walk · Breakfast included</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg></label>
+          <label class="kozu-option"><input type="radio" name="hotel" value="Pier House"><span class="option-tile"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"></use></svg></span><span><strong>Pier House</strong><span>$192 per night</span><small>8 min walk · Free cancellation</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg></label>
+          <label class="kozu-option"><input type="radio" name="hotel" value="Pacific Hotel"><span class="option-tile"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-landmark"></use></svg></span><span><strong>Pacific Hotel</strong><span>$215 per night</span><small>12 min walk · Waterfront</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg></label>
+        </fieldset>
+        <button class="kozu-button kozu-commit" type="submit">Save Bayside Inn</button>
+        <p role="status" id="saved-stay"></p>
+      </form>
+    </section>
+    <section data-example="goal" data-title="Travel goal" hidden>
+      <div class="kozu-goal">
+        <div class="section-heading"><h3>San Francisco trip</h3><button class="kozu-button kozu-icon-button kozu-quiet" id="reset-goal" aria-label="Reset travel checklist"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-reset"></use></svg></button></div>
+        <div><strong id="step-count">4 of 6</strong><progress class="kozu-track" aria-label="Travel checklist" value="4" max="6"></progress></div>
+        <div><span role="status" id="step-status">2 steps left</span><button class="kozu-button kozu-commit" id="step-action">Finish plan</button></div>
+      </div>
+      <fieldset class="kozu-checklist"><legend class="kozu-sr">Trip checklist</legend>
+          <label><input type="checkbox" checked><span>Choose dates and travelers</span></label>
+          <label><input type="checkbox" checked><span>Book flights</span></label>
+          <label><input type="checkbox" checked><span>Compare hotels</span></label>
+          <label><input type="checkbox" checked><span>Plan dinner with Sam</span></label>
+          <label><input type="checkbox" ><span>Schedule the airport ride</span></label>
+          <label><input type="checkbox" ><span>Pack an umbrella</span></label>
+      </fieldset>
+    </section>
+    <section data-example="suggestions" data-title="Suggestions" hidden>
+      <div class="kozu-filters" role="group" aria-label="Filter suggestions">
+        <button class="kozu-button" aria-pressed="true" data-filter="all">All</button>
+        <button class="kozu-button" aria-pressed="false" data-filter="schedule">Schedule</button>
+        <button class="kozu-button" aria-pressed="false" data-filter="travel">Travel</button>
+      </div>
+      <div class="kozu-suggestion" data-category="schedule">
+  <div class="suggestion-kind" data-tone="blue"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-calendar"></use></svg><span>Schedule</span></div>
+  <h3>Your flight leaves earlier. Move the airport ride?</h3><p>Departure changed from 10:30 to 9:10. Leave home 80 minutes earlier.</p>
+</div>
+      <div class="kozu-suggestion" data-category="travel">
+  <div class="suggestion-kind" data-tone="mint"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wallet"></use></svg><span>Travel</span></div>
+  <h3>You can check in online for tomorrow’s flight.</h3><p>Keep your booking number nearby. The airline will ask for it.</p>
+</div>
+      <button class="kozu-entry" data-open="goal" aria-haspopup="dialog"><span class="entry-icon"><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg></span><span><strong>Review travel goal</strong><small>Check your remaining steps</small></span><svg class="kozu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+    </section>
+  </dialog>
 </body>
 </html>

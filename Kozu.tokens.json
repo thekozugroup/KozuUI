@@ -1,6 +1,6 @@
 {
   "name": "Kozu Group Design System",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "units": "logical units; web lengths in CSS pixels",
   "colors": {
     "paper/canvas": "#FCFCFC",
@@ -135,7 +135,12 @@
     "glass/control": "#FCFCFC6B",
     "glass/card": "#FCFCFC85",
     "glass/overlay": "#FCFCFCB2",
-    "material/frost-base": "#FCFCFC"
+    "material/frost-base": "#FCFCFC",
+    "role/group": "#F6F7F9",
+    "role/message": "#D6F3FF",
+    "role/confirmation": "#D5F4E4",
+    "role/selection": "#141A23",
+    "role/onSelection": "#FFFFFF"
   },
   "dimensions": {
     "blur/control": 28,
@@ -145,7 +150,15 @@
     "radius/sheet": 32,
     "radius/small": 14,
     "target/touch": 48,
-    "target/pointer": 32
+    "target/pointer": 32,
+    "layout/gutter": 20,
+    "layout/section": 28,
+    "layout/sibling": 8,
+    "layout/header": 56,
+    "layout/tabBar": 68,
+    "radius/group": 20,
+    "radius/message": 18,
+    "radius/tail": 5
   },
   "cssRoles": {
     "--kozu-paper": "paper/canvas",
@@ -179,7 +192,8 @@
         1080,
         1350
       ],
-      "description": "Broad light through the center and right"
+      "description": "Broad light through the center and right",
+      "usage": "Optional legacy texture for editorial imagery. The standard interface uses a plain surface with a short header tint."
     },
     "story": {
       "asset": "Assets/Materials/story.jpg",
@@ -187,7 +201,8 @@
         1080,
         1350
       ],
-      "description": "Upper light fading to navy below"
+      "description": "Upper light fading to navy below",
+      "usage": "Optional legacy texture for editorial imagery. The standard interface uses a plain surface with a short header tint."
     },
     "smoke": {
       "asset": "Assets/Materials/smoke.jpg",
@@ -195,7 +210,8 @@
         1080,
         1350
       ],
-      "description": "Narrow diagonal along the right edge"
+      "description": "Narrow diagonal along the right edge",
+      "usage": "Optional legacy texture for editorial imagery. The standard interface uses a plain surface with a short header tint."
     },
     "agents": {
       "asset": "Assets/Materials/agents.jpg",
@@ -203,7 +219,8 @@
         1080,
         1350
       ],
-      "description": "Upper-right light beside a dark workspace"
+      "description": "Upper-right light beside a dark workspace",
+      "usage": "Optional legacy texture for editorial imagery. The standard interface uses a plain surface with a short header tint."
     },
     "acid": {
       "asset": "Assets/Materials/acid.jpg",
@@ -211,7 +228,8 @@
         1080,
         1350
       ],
-      "description": "Jade across the upper field"
+      "description": "Jade across the upper field",
+      "usage": "Optional legacy texture for editorial imagery. The standard interface uses a plain surface with a short header tint."
     },
     "night": {
       "asset": "Assets/Materials/night.jpg",
@@ -219,7 +237,8 @@
         1080,
         1350
       ],
-      "description": "Low light with a soft blue edge"
+      "description": "Low light with a soft blue edge",
+      "usage": "Optional legacy texture for editorial imagery. The standard interface uses a plain surface with a short header tint."
     }
   },
   "portraits": [
@@ -344,6 +363,41 @@
         "size": 34,
         "lineHeight": 44,
         "trackingPercent": 0
+      },
+      "Kozu / Screen heading": {
+        "family": "Inter",
+        "weight": "Bold",
+        "size": 26,
+        "lineHeight": 34,
+        "trackingPercent": -1.7
+      },
+      "Kozu / Top bar title": {
+        "family": "Inter",
+        "weight": "SemiBold",
+        "size": 17,
+        "lineHeight": 22,
+        "trackingPercent": -0.6
+      },
+      "Kozu / Compact message": {
+        "family": "Inter",
+        "weight": "Regular",
+        "size": 16,
+        "lineHeight": 22,
+        "trackingPercent": -0.6
+      },
+      "Kozu / Navigation label": {
+        "family": "Inter",
+        "weight": "SemiBold",
+        "size": 12,
+        "lineHeight": 16,
+        "trackingPercent": -0.6
+      },
+      "Kozu / Filter label": {
+        "family": "Inter",
+        "weight": "SemiBold",
+        "size": 14,
+        "lineHeight": 18,
+        "trackingPercent": -0.6
       }
     },
     "numbers": "Enable tnum for changing values, timestamps, and aligned currency. Keep signs, decimal separators and fractions in the same reading order."
@@ -354,7 +408,12 @@
     "inset": "role/subtle",
     "floating": "glass/card",
     "sheetOverlay": "glass/overlay",
-    "interactive": "glass/control"
+    "interactive": "glass/control",
+    "group": "role/group",
+    "message": "role/message",
+    "confirmation": "role/confirmation",
+    "selected": "role/selection",
+    "onSelected": "role/onSelection"
   },
   "geometry": {
     "space": [
@@ -364,6 +423,7 @@
       16,
       20,
       24,
+      28,
       32,
       40,
       48,
@@ -548,7 +608,12 @@
         "chartBlue": "#4C69D8",
         "chartGold": "#8F6F06",
         "chartViolet": "#8E51C4",
-        "chartRose": "#C03F5A"
+        "chartRose": "#C03F5A",
+        "group": "#F6F7F9",
+        "message": "#D6F3FF",
+        "confirmation": "#D5F4E4",
+        "selection": "#141A23",
+        "onSelection": "#FFFFFF"
       },
       "dark": {
         "canvas": "#141A23",
@@ -568,7 +633,12 @@
         "chartBlue": "#93AEFE",
         "chartGold": "#DBAB06",
         "chartViolet": "#CA97FE",
-        "chartRose": "#FE899A"
+        "chartRose": "#FE899A",
+        "group": "#202732",
+        "message": "#173952",
+        "confirmation": "#163E34",
+        "selection": "#FCFCFC",
+        "onSelection": "#141A23"
       }
     }
   },
@@ -594,6 +664,84 @@
         "blur": 40
       }
     },
-    "reducedTransparency": "Use semantic surface in the current appearance. Check text and focus on the actual composite."
+    "reducedTransparency": "Use semantic surface in the current appearance. Check text and focus on the actual composite.",
+    "elevation": {
+      "control": {
+        "y": 2,
+        "radius": 8,
+        "color": "#12375710"
+      },
+      "floating": {
+        "y": 6,
+        "radius": 22,
+        "color": "#1237571F"
+      }
+    },
+    "placement": "Blur navigation, floating controls and temporary overlays. Use opaque grouped surfaces for reading and data."
+  },
+  "layout": {
+    "compact": {
+      "gutter": 20,
+      "denseGutter": 16,
+      "sectionGap": 28,
+      "rowGap": 8,
+      "safeArea": "host",
+      "barHeight": 56,
+      "control": 48,
+      "contentStartGap": 24,
+      "headerTintMaxHeight": 210,
+      "bottomNavigation": {
+        "inset": 20,
+        "padding": 6,
+        "targetHeight": 56,
+        "bottomGap": 8,
+        "height": 68,
+        "tabs": [
+          "Accounts",
+          "Tasks",
+          "Activity"
+        ]
+      },
+      "filterHeight": 40,
+      "filterTarget": 48
+    },
+    "detail": {
+      "start": "Back",
+      "end": "More",
+      "title": "center in equal columns",
+      "titleSize": 17
+    },
+    "conversation": {
+      "maxLineWidth": 286,
+      "groupGap": 16,
+      "messageGap": 6,
+      "cornerRadius": 18,
+      "tailRadius": 5,
+      "avatar": 32,
+      "textSize": 16,
+      "lineHeight": 22,
+      "bodySize": 17
+    },
+    "appearance": {
+      "base": "surface",
+      "rows": "group",
+      "selection": "selection",
+      "overlays": "glass/overlay",
+      "header": "localized static accent",
+      "reducedTransparency": "opaque"
+    },
+    "header": {
+      "blue": "#AEE7FF",
+      "mint": "#AFEDCF",
+      "peach": "#FFC89F",
+      "rose": "#FBC9E9",
+      "darkOpacity": 0.18
+    }
+  },
+  "identity": {
+    "blue": "Assets/Brand/kozu-blue.svg",
+    "mint": "Assets/Brand/kozu-mint.svg",
+    "peach": "Assets/Brand/kozu-peach.svg",
+    "rose": "Assets/Brand/kozu-rose.svg"
   }
 }

@@ -1,4 +1,20 @@
-# Kozu native activity
+# Kozu native resources
+
+## Color roles
+
+Import [the asset catalog](apple/KozuColors.xcassets) into the Apple target or include the Android [day](android/res/values/kozu_colors.xml) and [night](android/res/values-night/kozu_colors.xml) resources. Select semantic colors by name and allow the host to resolve the current appearance.
+
+| Use | Apple | Android |
+| --- | --- | --- |
+| Grouped rows | `KzGroup` | `kz_group` |
+| Sent message | `KzMessage` | `kz_message` |
+| Choice or confirmation | `KzConfirmation` | `kz_confirmation` |
+| Selected filter | `KzSelection` | `kz_selection` |
+| Label on a filter | `KzOnSelection` | `kz_on_selection` |
+
+For a screen layout, start with [compact measurements](../docs/foundations.md#compact-screen) and the [platform guidance](../docs/platforms.md). Apply the host safe area first. Native tabs, toolbars and sheets supply their own materials.
+
+## Activity and progress
 
 Add the [SwiftUI source](apple/KozuActivity.swift) to an iOS 16+ or macOS 13+ target. Add the [Compose source](android/KozuActivity.kt) to an Android module with Compose Foundation, Animation and Material 3. Use the host theme for foreground colors and surfaces. The progress caption accepts a scaling font or text style from the host.
 
